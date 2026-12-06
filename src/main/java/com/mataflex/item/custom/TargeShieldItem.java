@@ -20,6 +20,12 @@ import org.jspecify.annotations.NonNull;
 import java.util.function.Consumer;
 
 public class TargeShieldItem extends ShieldItem {
+
+    public static final int PARRY_WINDOW_TICKS = 5;
+    public static final int PARRY_COOLDOWN_TICKS = 40;
+    public static final int NORMAL_BLOCK_DURABILITY_COST = 1;
+    public static final int PARRY_DURABILITY_COST = 2;
+
     public TargeShieldItem(Item.Properties properties) {
         super(properties);
     }
@@ -36,8 +42,39 @@ public class TargeShieldItem extends ShieldItem {
 
     @Override
     public @NonNull InteractionResult use(@NonNull Level level, Player player, @NonNull InteractionHand interactionHand) {
+        ItemStack stack = player.getItemInHand(interactionHand);
+        if (player.getCooldowns().isOnCooldown(stack)) {
+            return InteractionResult.FAIL;
+        }
         player.startUsingItem(interactionHand);
         return InteractionResult.CONSUME;
+    }
+
+    @Override
+    public void onUseTick(@NonNull Level level, @NonNull LivingEntity entity, @NonNull ItemStack stack, int remainingUseDuration) {
+        super.onUseTick(level, entity, stack, remainingUseDuration);
+        if (level.isClientSide() || !(entity instanceof Player player)) {
+            return;
+        }
+        int useTicks = this.getUseDuration(stack, entity) - remainingUseDuration;
+        // Cuando expira la ventana de parry sin acertar un parry, aplicamos el cooldown de 40 ticks
+        // sin interrumpir el bloqueo normal en curso.
+        if (useTicks == PARRY_WINDOW_TICKS + 1 && !player.getCooldowns().isOnCooldown(stack)) {
+            player.getCooldowns().addCooldown(stack, PARRY_COOLDOWN_TICKS);
+        }
+    }
+
+    @Override
+    public boolean releaseUsing(@NonNull ItemStack stack, @NonNull Level level, @NonNull LivingEntity entity, int timeLeft) {
+        if (!level.isClientSide() && entity instanceof Player player) {
+            int useTicks = this.getUseDuration(stack, entity) - timeLeft;
+            // Si el jugador suelta el botón durante o justo tras intentar un parry,
+            // aplicamos el cooldown de 40 ticks (respetando un cooldown mayor, ej. deshabilitación por hacha).
+            if (useTicks <= PARRY_WINDOW_TICKS && !player.getCooldowns().isOnCooldown(stack)) {
+                player.getCooldowns().addCooldown(stack, PARRY_COOLDOWN_TICKS);
+            }
+        }
+        return super.releaseUsing(stack, level, entity, timeLeft);
     }
 
     @Override
