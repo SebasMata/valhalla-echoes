@@ -3,7 +3,6 @@ package com.mataflex.item;
 import com.mataflex.ValhallaEchoes;
 import com.mataflex.clan.VikingClan;
 import com.mataflex.item.custom.HornedHelmetItem;
-import com.mataflex.item.custom.MysticalShovelItem;
 import com.mataflex.item.custom.TargeShieldItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -65,7 +64,7 @@ public class ModItems {
     // ITEMS
     public static final Item SUSPICIOUS_SUBSTANCE = register("suspicious_substance", Item::new, new Item.Properties());
 
-    public static final Consumable REGENARATION_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
+    public static final Consumable REGENERATION_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 180 * 20, 1), 1.0f))
             .build();
 
@@ -74,7 +73,7 @@ public class ModItems {
             .build();
 
     public static final Item MYSTICAL_ESSENCE = register("mystical_essence", Item::new,
-            new Item.Properties().food(REGENERATION_FOOD_COMPONENT, REGENARATION_FOOD_CONSUMABLE_COMPONENT).rarity(Rarity.EPIC));
+            new Item.Properties().food(REGENERATION_FOOD_COMPONENT, REGENERATION_FOOD_CONSUMABLE_COMPONENT).rarity(Rarity.EPIC));
 
     public static final Item MYSTICAL_INGOT = register("mystical_ingot", Item::new, new Item.Properties().rarity(Rarity.EPIC));
 
@@ -134,8 +133,8 @@ public class ModItems {
 
     public static final Item MYSTICAL_SHOVEL = register(
             "mystical_shovel",
-            properties -> new MysticalShovelItem(MYSTICAL_TOOL_MATERIAL, 4.5f, -3.0f, properties),
-            new Item.Properties()
+            Item::new,
+            new Item.Properties().shovel(MYSTICAL_TOOL_MATERIAL, 4.5f, -3.0f)
                     .rarity(Rarity.EPIC)
     );
 
