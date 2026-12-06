@@ -3,6 +3,7 @@ package com.mataflex.item.custom;
 import com.mataflex.clan.ClanComponents;
 import com.mataflex.clan.VikingClan;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -28,6 +29,14 @@ public class TargeShieldItem extends ShieldItem {
 
     public TargeShieldItem(Item.Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public @NonNull Component getName(@NonNull ItemStack stack) {
+        return stack.getComponents().getOrDefault(
+                DataComponents.ITEM_NAME,
+                Component.translatable(this.getDescriptionId())
+        );
     }
 
     @Override

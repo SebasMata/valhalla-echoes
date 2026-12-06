@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -101,12 +102,12 @@ public class ModItems {
 
     // MYSTICAL TOOL MATERIAL
     public static final ToolMaterial MYSTICAL_TOOL_MATERIAL = new ToolMaterial(
-            BlockTags.INCORRECT_FOR_WOODEN_TOOL,
+            BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
             8192,
             20F,
             1.5F,
             15,
-            ToolMaterial.DIAMOND.repairItems()
+            ModArmorMaterials.REPAIRS_MYSTICAL_ARMOR
     );
 
     // MYSTICAL TOOLS
@@ -145,6 +146,7 @@ public class ModItems {
             new Item.Properties()
                     .durability(1024)
                     .rarity(Rarity.EPIC)
+                    .repairable(ItemTags.WOODEN_TOOL_MATERIALS)
                     .equippableUnswappable(EquipmentSlot.OFFHAND)
                     .delayedComponent(
                             DataComponents.BLOCKS_ATTACKS,
@@ -200,8 +202,8 @@ public class ModItems {
 
     public static final Item HORNED_HELMET = registerHornedHelmet(
             new Item.Properties()
-                    .durability(3196)
                     .humanoidArmor(ModArmorMaterials.MYSTICAL, ArmorType.HELMET)
+                    .durability(3196)
                     .rarity(Rarity.EPIC)
     );
 

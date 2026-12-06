@@ -1,6 +1,7 @@
 package com.mataflex; // Tu paquete aquí
 
 import com.mataflex.item.ModItems;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -15,14 +16,14 @@ public class ModCreativeTabs {
     // Crear la clave para tu pestaña
     public static final ResourceKey<CreativeModeTab> MYSTICAL_TAB =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB,
-                    Identifier.fromNamespaceAndPath("tumodid", "mystical_tab"));
+                    Identifier.fromNamespaceAndPath(ValhallaEchoes.MOD_ID, "mystical_tab"));
 
     public static void register() {
         Registry.register(
                 BuiltInRegistries.CREATIVE_MODE_TAB,
                 MYSTICAL_TAB,
-                CreativeModeTab.builder(CreativeModeTab.Row.TOP, 7)
-                        .title(Component.translatable("itemGroup.tumodid.mystical_tab"))
+                FabricCreativeModeTab.builder()
+                        .title(Component.translatable("itemGroup.valhalla-echoes.mystical_tab"))
                         .icon(() -> new ItemStack(ModItems.MYSTICAL_SWORD))
                         .displayItems((itemDisplayParameters, output) -> {
                             output.accept(ModItems.SUSPICIOUS_SUBSTANCE);
