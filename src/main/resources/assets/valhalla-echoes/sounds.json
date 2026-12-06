@@ -47,18 +47,6 @@
       "valhalla-echoes:viking_retreat"
     ]
   },
-  "viking_hurt": {
-    "subtitle": "subtitles.valhalla-echoes.viking_hurt",
-    "sounds": [
-      "valhalla-echoes:viking_hurt"
-    ]
-  },
-  "viking_attack": {
-    "subtitle": "subtitles.valhalla-echoes.viking_attack",
-    "sounds": [
-      "valhalla-echoes:viking_attack"
-    ]
-  },
   "horned_helmet_stab": {
     "subtitle": "subtitles.valhalla-echoes.horned_helmet_stab",
     "sounds": [
@@ -88,4 +76,5 @@
     "sounds": [
       "valhalla-echoes:draugr_attack"
     ]
-  }}
+  }
+}

@@ -203,7 +203,7 @@ public final class ClanCommand {
         ServerPlayer player = source.getPlayerOrException();
         var regionClanOpt = ClanVillageManager.getTerritorialClan(player.level(), player.blockPosition());
         if (regionClanOpt.isEmpty()) {
-            source.sendFailure(Component.literal("No Viking clan controls territory in this dimension (Overworld only)."));
+            source.sendFailure(Component.translatable("command.valhalla-echoes.clan.region.invalid_dimension"));
             return 0;
         }
         VikingClan regionClan = regionClanOpt.get();

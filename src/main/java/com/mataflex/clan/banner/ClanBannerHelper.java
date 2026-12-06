@@ -79,7 +79,9 @@ public class ClanBannerHelper {
     public static BannerPatternLayers createClanBannerLayers(VikingClan clan, HolderLookup.Provider registries) {
         BannerPatternLayers.Builder builder = new BannerPatternLayers.Builder();
         registries.lookup(Registries.BANNER_PATTERN).ifPresent(bannerLookup ->
-                builder.addIfRegistered(bannerLookup, clan.getPatternKey(), clan.getPatternColor())
+                bannerLookup.get(clan.getPatternKey()).ifPresent(holder ->
+                        builder.add(holder, clan.getPatternColor())
+                )
         );
         return builder.build();
     }
