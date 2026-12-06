@@ -184,14 +184,20 @@ public final class ClanCommand {
 
     private static int showSelfStatus(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        VikingClan regionClan = ClanVillageManager.getClanForPos(player.blockPosition());
+        VikingClan regionClan = ClanVillageManager.getTerritorialClan(player.level(), player.blockPosition())
+                .orElse(null);
         sendReputationTable(source, player, regionClan, true);
         return 1;
     }
 
     private static int showCurrentRegion(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        VikingClan regionClan = ClanVillageManager.getClanForPos(player.blockPosition());
+        var regionClanOpt = ClanVillageManager.getTerritorialClan(player.level(), player.blockPosition());
+        if (regionClanOpt.isEmpty()) {
+            source.sendFailure(Component.literal("No Viking clan controls territory in this dimension (Overworld only)."));
+            return 0;
+        }
+        VikingClan regionClan = regionClanOpt.get();
         int score = ClanReputationManager.getReputation(player, regionClan);
         ClanReputationLevel level = ClanReputationLevel.fromReputation(score);
 
@@ -209,7 +215,8 @@ public final class ClanCommand {
     }
 
     private static int getAllPlayerReputation(CommandSourceStack source, ServerPlayer target) {
-        VikingClan targetRegionClan = ClanVillageManager.getClanForPos(target.blockPosition());
+        VikingClan targetRegionClan = ClanVillageManager.getTerritorialClan(target.level(), target.blockPosition())
+                .orElse(null);
         sendReputationTable(source, target, targetRegionClan, false);
         return 1;
     }

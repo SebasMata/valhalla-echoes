@@ -10,8 +10,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
@@ -25,8 +27,8 @@ import net.minecraft.world.level.block.MagmaBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -39,17 +41,32 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Procesador de estructuras que adapta automáticamente los estandartes y cofres
- * de una aldea vikinga al clan correspondiente a su región, y genera vikingos
- * residentes persistentes durante la colocación de las piezas de la aldea.
+ * Procesador de estructuras que adapta automáticamente los estandartes y contenedores
+ * de una aldea vikinga al clan correspondiente a su semilla y centro de estructura,
+ * y genera vikingos residentes y patrulleros de forma controlada y segura.
  */
 public class ClanVillageProcessor implements StructureProcessor {
 
     public static final ClanVillageProcessor INSTANCE = new ClanVillageProcessor();
     public static final MapCodec<ClanVillageProcessor> MAP_CODEC = MapCodec.unit(() -> INSTANCE);
 
+    /**
+     * Máximo de residentes por sección de cabaña:
+     * - Cabañas pequeñas y medianas (1 puerta: simple, big, blast) -> 1 residente.
+     * - Cabaña social grande (puerta doble = 2 puertas) -> 2 residentes en total.
+     */
     private static final int MAX_RESIDENTS_PER_HUT_SLICE = 2;
-    private static final float STREET_PATROL_SPAWN_CHANCE = 0.40F;
+
+    /**
+     * Probabilidad independiente por tramo de calle de generar 1 patrullero residente.
+     */
+    private static final float STREET_PATROL_SPAWN_CHANCE = 0.15F;
+
+    /**
+     * Probabilidad determinista por sección de cabaña con contenedores de colocar
+     * como máximo 1 molde de estandarte del clan (evitando llenar cada cofre/barril).
+     */
+    private static final float CONTAINER_PATTERN_SLICE_CHANCE = 0.50F;
 
     private ClanVillageProcessor() {
     }
@@ -58,33 +75,23 @@ public class ClanVillageProcessor implements StructureProcessor {
     public StructureTemplate.StructureBlockInfo processBlock(
             @NonNull LevelReader level,
             @NonNull BlockPos offset,
-            @NonNull BlockPos pos,
+            @NonNull BlockPos villageCenter,
             @NonNull BlockPos relativePos,
             StructureTemplate.@NonNull StructureBlockInfo transformedBlockInfo,
             @NonNull StructurePlaceSettings settings
     ) {
         BlockState state = transformedBlockInfo.state();
 
-        // 1. Reemplazar cualquier estandarte por el estandarte y patrón del clan de la aldea
+        // Reemplazar cualquier estandarte por el estandarte y patrón del clan del centro de la aldea
         if (ClanBannerHelper.isBannerBlock(state)) {
-            VikingClan clan = ClanVillageManager.getClanForPos(pos);
+            long seed = extractSeed(level);
+            VikingClan clan = ClanVillageManager.getClanForPos(seed, villageCenter);
             BlockState newBannerState = ClanBannerHelper.getClanBannerState(state, clan);
             CompoundTag newBannerNbt = ClanBannerHelper.applyClanPatternToBannerNbt(transformedBlockInfo.nbt(), clan);
             return new StructureTemplate.StructureBlockInfo(
                     transformedBlockInfo.pos(),
                     newBannerState,
                     newBannerNbt
-            );
-        }
-
-        // 2. Añadir el molde de estandarte del clan a los cofres o barriles de la aldea
-        if (state.getBlock() instanceof ChestBlock || state.getBlock() instanceof BarrelBlock) {
-            VikingClan clan = ClanVillageManager.getClanForPos(pos);
-            CompoundTag newChestNbt = addClanPatternItemToContainer(transformedBlockInfo.nbt(), clan);
-            return new StructureTemplate.StructureBlockInfo(
-                    transformedBlockInfo.pos(),
-                    state,
-                    newChestNbt
             );
         }
 
@@ -95,7 +102,7 @@ public class ClanVillageProcessor implements StructureProcessor {
     public @NonNull List<StructureTemplate.StructureBlockInfo> finalizeProcessing(
             @NonNull ServerLevelAccessor level,
             @NonNull BlockPos offset,
-            @NonNull BlockPos pos,
+            @NonNull BlockPos villageCenter,
             @NonNull List<StructureTemplate.StructureBlockInfo> originalBlockInfos,
             @NonNull List<StructureTemplate.StructureBlockInfo> processedBlockInfos,
             @NonNull StructurePlaceSettings settings
@@ -105,38 +112,65 @@ public class ClanVillageProcessor implements StructureProcessor {
         }
 
         Map<BlockPos, BlockState> pieceBlocks = new HashMap<>(processedBlockInfos.size());
-        List<BlockPos> hutAnchors = new ArrayList<>();
+        List<BlockPos> doorAnchors = new ArrayList<>();
+        List<BlockPos> storageAnchors = new ArrayList<>();
         List<BlockPos> streetPaths = new ArrayList<>();
-        boolean hasDoor = false;
-        boolean hasStorageOrBed = false;
+        List<Integer> eligibleContainerIndices = new ArrayList<>();
+        int maxPieceY = Integer.MIN_VALUE;
 
-        for (StructureTemplate.StructureBlockInfo info : processedBlockInfos) {
+        for (int i = 0; i < processedBlockInfos.size(); i++) {
+            StructureTemplate.StructureBlockInfo info = processedBlockInfos.get(i);
             BlockPos blockPos = info.pos();
             BlockState state = info.state();
             pieceBlocks.put(blockPos, state);
+            if (blockPos.getY() > maxPieceY) {
+                maxPieceY = blockPos.getY();
+            }
 
             if (state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER) {
-                hasDoor = true;
-                hutAnchors.add(blockPos);
+                doorAnchors.add(blockPos);
             } else if (state.getBlock() instanceof BedBlock && state.getValue(BedBlock.PART) == BedPart.HEAD) {
-                hasStorageOrBed = true;
-                hutAnchors.add(blockPos);
+                storageAnchors.add(blockPos);
             } else if (state.getBlock() instanceof ChestBlock || state.getBlock() instanceof BarrelBlock) {
-                hasStorageOrBed = true;
-                hutAnchors.add(blockPos);
+                storageAnchors.add(blockPos);
+                if (isEligiblePatternContainer(state, info.nbt())) {
+                    eligibleContainerIndices.add(i);
+                }
             } else if (state.is(Blocks.DIRT_PATH)) {
                 streetPaths.add(blockPos);
             }
         }
 
-        RandomSource random = settings.getRandom(pos);
-        VikingClan clan = ClanVillageManager.getClanForPos(pos);
+        // Todas las piezas de una misma aldea usan el mismo centro de estructura (villageCenter) y semilla
+        long seed = extractSeed(level);
+        VikingClan clan = ClanVillageManager.getClanForPos(seed, villageCenter);
+        List<StructureTemplate.StructureBlockInfo> resultInfos = processedBlockInfos;
 
-        // Caso 1: Pieza de cabaña (anclada por puerta para evitar duplicados entre chunks)
-        if (hasDoor) {
-            int desiredCount = hasStorageOrBed ? MAX_RESIDENTS_PER_HUT_SLICE : 1;
-            BlockPos primaryAnchor = hutAnchors.getFirst();
-            List<BlockPos> validSpots = findSafeInteriorSpawnSpots(level, pieceBlocks, primaryAnchor);
+        // 1. Insertar como máximo 1 molde de estandarte del clan por sección con contenedores (con probabilidad limitada)
+        if (!eligibleContainerIndices.isEmpty()) {
+            BlockPos firstContainerPos = processedBlockInfos.get(eligibleContainerIndices.getFirst()).pos();
+            RandomSource containerRandom = settings.getRandom(firstContainerPos);
+            if (containerRandom.nextFloat() < CONTAINER_PATTERN_SLICE_CHANCE) {
+                int chosenIndex = eligibleContainerIndices.get(containerRandom.nextInt(eligibleContainerIndices.size()));
+                StructureTemplate.StructureBlockInfo containerInfo = processedBlockInfos.get(chosenIndex);
+                CompoundTag updatedNbt = addClanPatternItemToContainer(containerInfo.nbt(), clan);
+                if (updatedNbt != null && updatedNbt != containerInfo.nbt()) {
+                    resultInfos = new ArrayList<>(processedBlockInfos);
+                    resultInfos.set(chosenIndex, new StructureTemplate.StructureBlockInfo(
+                            containerInfo.pos(),
+                            containerInfo.state(),
+                            updatedNbt
+                    ));
+                }
+            }
+        }
+
+        // 2. Generar residentes dentro de cabañas (anclados por puertas) o patrulleros en calles
+        if (!doorAnchors.isEmpty()) {
+            RandomSource hutRandom = settings.getRandom(doorAnchors.getFirst());
+            int desiredCount = Math.min(doorAnchors.size(), MAX_RESIDENTS_PER_HUT_SLICE);
+            BlockPos sortAnchor = !storageAnchors.isEmpty() ? storageAnchors.getFirst() : doorAnchors.getFirst();
+            List<BlockPos> validSpots = findSafeInteriorSpawnSpots(pieceBlocks, maxPieceY, sortAnchor);
 
             int spawned = 0;
             List<BlockPos> chosenSpots = new ArrayList<>();
@@ -154,24 +188,48 @@ public class ClanVillageProcessor implements StructureProcessor {
                 if (tooClose) {
                     continue;
                 }
-                spawnResidentViking(level, candidate, clan, random);
+                spawnResidentViking(level, candidate, clan, hutRandom);
                 chosenSpots.add(candidate);
                 spawned++;
             }
-        } else if (!hasStorageOrBed && !streetPaths.isEmpty() && random.nextFloat() < STREET_PATROL_SPAWN_CHANCE) {
-            // Caso 2: Pieza de calle/camino — patrullero residente sobre el camino
-            BlockPos midPath = streetPaths.get(streetPaths.size() / 2);
-            int surfaceY = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, midPath.getX(), midPath.getZ());
-            BlockPos spawnPos = new BlockPos(midPath.getX(), Math.max(surfaceY, midPath.getY() + 1), midPath.getZ());
-            spawnResidentViking(level, spawnPos, clan, random);
+        } else if (storageAnchors.isEmpty() && !streetPaths.isEmpty()) {
+            // Cada tramo de calle tira un dado independiente usando su propia posición (no el centro de la aldea)
+            RandomSource streetRandom = settings.getRandom(streetPaths.getFirst());
+            if (streetRandom.nextFloat() < STREET_PATROL_SPAWN_CHANCE) {
+                BlockPos spawnPos = findSafeStreetSpawnSpot(level, pieceBlocks, streetPaths);
+                if (spawnPos != null) {
+                    spawnResidentViking(level, spawnPos, clan, streetRandom);
+                }
+            }
         }
 
-        return processedBlockInfos;
+        return resultInfos;
+    }
+
+    private static long extractSeed(LevelReader level) {
+        if (level instanceof WorldGenLevel worldGenLevel) {
+            return worldGenLevel.getSeed();
+        }
+        if (level instanceof ServerLevelAccessor serverLevelAccessor) {
+            return serverLevelAccessor.getLevel().getSeed();
+        }
+        return 0L;
+    }
+
+    private static boolean isEligiblePatternContainer(BlockState state, CompoundTag nbt) {
+        if (nbt == null || nbt.contains("LootTable")) {
+            return false;
+        }
+        // Evitar contar dos veces un cofre doble
+        if (state.getBlock() instanceof ChestBlock && state.getValue(ChestBlock.TYPE) == ChestType.RIGHT) {
+            return false;
+        }
+        return true;
     }
 
     private static List<BlockPos> findSafeInteriorSpawnSpots(
-            ServerLevelAccessor level,
             Map<BlockPos, BlockState> pieceBlocks,
+            int maxPieceY,
             BlockPos anchor
     ) {
         List<BlockPos> spots = new ArrayList<>();
@@ -180,7 +238,7 @@ public class ClanVillageProcessor implements StructureProcessor {
             BlockPos floorPos = entry.getKey();
             BlockState floorState = entry.getValue();
 
-            if (!isSafeFloorBlock(level, floorPos, floorState)) {
+            if (!isSafeInteriorFloorBlock(floorState)) {
                 continue;
             }
 
@@ -189,19 +247,37 @@ public class ClanVillageProcessor implements StructureProcessor {
             BlockState feetState = pieceBlocks.get(feetPos);
             BlockState headState = pieceBlocks.get(headPos);
 
-            // Exigimos que tanto pies como cabeza sean aire explícito dentro de la pieza para evitar asfixia
-            if (feetState != null && feetState.isAir() && headState != null && headState.isAir()) {
+            // Exigir aire explícito para pies/cabeza y un techo sólido de la pieza encima para evitar tejados y porches
+            if (feetState != null && feetState.isAir()
+                    && headState != null && headState.isAir()
+                    && hasSolidRoofAbove(pieceBlocks, headPos, maxPieceY)) {
                 spots.add(feetPos);
             }
         }
 
-        // Priorizamos espacios cercanos a la puerta/interior de la cabaña
+        // Priorizar espacios interiores cercanos al mobiliario/puerta de la cabaña
         spots.sort(Comparator.comparingDouble(spot -> spot.distSqr(anchor)));
         return spots;
     }
 
-    private static boolean isSafeFloorBlock(ServerLevelAccessor level, BlockPos pos, BlockState state) {
+    private static boolean hasSolidRoofAbove(Map<BlockPos, BlockState> pieceBlocks, BlockPos headPos, int maxPieceY) {
+        for (int y = headPos.getY() + 1; y <= maxPieceY; y++) {
+            BlockState aboveState = pieceBlocks.get(new BlockPos(headPos.getX(), y, headPos.getZ()));
+            if (aboveState == null || aboveState.isAir() || aboveState.getBlock() instanceof LeavesBlock) {
+                continue;
+            }
+            if (!aboveState.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isSafeInteriorFloorBlock(BlockState state) {
         if (state.isAir()
+                || state.is(Blocks.DIRT_PATH)
+                || state.is(Blocks.GRASS_BLOCK)
+                || state.is(Blocks.SNOW_BLOCK)
                 || state.getBlock() instanceof CampfireBlock
                 || state.getBlock() instanceof FireBlock
                 || state.getBlock() instanceof MagmaBlock
@@ -214,7 +290,41 @@ public class ClanVillageProcessor implements StructureProcessor {
                 || state.getBlock() instanceof BarrelBlock) {
             return false;
         }
-        return state.is(Blocks.DIRT_PATH) || state.isCollisionShapeFullBlock(level, pos);
+        // Usar EmptyBlockGetter.INSTANCE porque los bloques de la pieza aún no se han colocado en el mundo
+        return state.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+    }
+
+    private static BlockPos findSafeStreetSpawnSpot(
+            ServerLevelAccessor level,
+            Map<BlockPos, BlockState> pieceBlocks,
+            List<BlockPos> streetPaths
+    ) {
+        int size = streetPaths.size();
+        int mid = size / 2;
+        for (int delta = 0; delta < size; delta++) {
+            int idx = (mid + delta) % size;
+            BlockPos candidate = streetPaths.get(idx).above();
+            if (isPassableForSpawn(level, pieceBlocks, candidate)
+                    && isPassableForSpawn(level, pieceBlocks, candidate.above())) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isPassableForSpawn(
+            ServerLevelAccessor level,
+            Map<BlockPos, BlockState> pieceBlocks,
+            BlockPos pos
+    ) {
+        BlockState planned = pieceBlocks.get(pos);
+        if (planned != null) {
+            return planned.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty()
+                    && planned.getFluidState().isEmpty();
+        }
+        BlockState existing = level.getBlockState(pos);
+        return existing.getCollisionShape(level, pos).isEmpty()
+                && existing.getFluidState().isEmpty();
     }
 
     private static void spawnResidentViking(
@@ -250,8 +360,11 @@ public class ClanVillageProcessor implements StructureProcessor {
     }
 
     private static CompoundTag addClanPatternItemToContainer(CompoundTag originalNbt, VikingClan clan) {
-        CompoundTag nbt = originalNbt != null ? originalNbt.copy() : new CompoundTag();
+        if (originalNbt == null || originalNbt.contains("LootTable")) {
+            return originalNbt;
+        }
 
+        CompoundTag nbt = originalNbt.copy();
         ListTag itemsList = nbt.getListOrEmpty("Items").copy();
 
         String itemId = BuiltInRegistries.ITEM.getKey(clan.getBannerPatternItem()).toString();

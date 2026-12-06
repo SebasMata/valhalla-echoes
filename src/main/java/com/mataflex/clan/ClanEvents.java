@@ -84,8 +84,13 @@ public final class ClanEvents {
                 ClanReputationManager.addGameplayReputation(killer, clan, DRAUGR_KILL_WITNESSED_REPUTATION);
             }
         } else {
-            VikingClan territorialClan = ClanVillageManager.getClanForPos(deathPos);
-            ClanReputationManager.addGameplayReputation(killer, territorialClan, DRAUGR_KILL_TERRITORIAL_REPUTATION);
+            ClanVillageManager.getTerritorialClan(level, deathPos).ifPresent(territorialClan ->
+                    ClanReputationManager.addGameplayReputation(
+                            killer,
+                            territorialClan,
+                            DRAUGR_KILL_TERRITORIAL_REPUTATION
+                    )
+            );
         }
     }
 

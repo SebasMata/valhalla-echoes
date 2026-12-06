@@ -241,6 +241,10 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
     protected void customServerAiStep(@NonNull ServerLevel serverLevel) {
         // No invocamos super.customServerAiStep() porque Piglin.customServerAiStep() volvería a
         // ejecutar Brain.tick() y PiglinAi.updateActivity(), pisando la IA basada en reputación de clanes.
+        if (!this.clanInitialized) {
+            this.setClan(ClanVillageManager.getClanForPos(serverLevel, this.blockPosition()));
+        }
+
         if (this.offeringCooldownTicks > 0) {
             this.offeringCooldownTicks--;
         }
@@ -468,7 +472,7 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
             @Nullable SpawnGroupData spawnGroupData
     ) {
         if (!this.clanInitialized) {
-            this.setClan(ClanVillageManager.getClanForPos(this.blockPosition()));
+            this.setClan(ClanVillageManager.getClanForPos(serverLevelAccessor, this.blockPosition()));
         }
 
         SpawnGroupData result = super.finalizeSpawn(serverLevelAccessor, difficultyInstance, entitySpawnReason, spawnGroupData);
