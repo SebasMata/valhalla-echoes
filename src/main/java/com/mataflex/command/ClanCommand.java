@@ -2,6 +2,7 @@ package com.mataflex.command;
 
 import com.mataflex.clan.ClanVillageManager;
 import com.mataflex.clan.VikingClan;
+import com.mataflex.clan.banner.ClanBannerHelper;
 import com.mataflex.clan.reputation.ClanReputationData;
 import com.mataflex.clan.reputation.ClanReputationData.ReputationChangeResult;
 import com.mataflex.clan.reputation.ClanReputationLevel;
@@ -23,6 +24,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.BannerItem;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -156,6 +159,12 @@ public final class ClanCommand {
             if (entity instanceof MysticalVikingEntity viking) {
                 viking.setClan(clan);
                 viking.equipClanShield();
+                if (viking.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof BannerItem) {
+                    viking.setItemSlot(
+                            EquipmentSlot.HEAD,
+                            ClanBannerHelper.createClanBannerStack(clan, viking.registryAccess())
+                    );
+                }
                 updated++;
             }
         }
@@ -255,7 +264,7 @@ public final class ClanCommand {
                 ),
                 true
         );
-        return result.newValue();
+        return 1;
     }
 
     private static int addPlayerReputation(
@@ -273,7 +282,8 @@ public final class ClanCommand {
                 false
         ).primary();
 
-        String signedDelta = delta >= 0 ? "+" + delta : Integer.toString(delta);
+        int actualDelta = result.actualDelta();
+        String signedDelta = actualDelta >= 0 ? "+" + actualDelta : Integer.toString(actualDelta);
         source.sendSuccess(
                 () -> Component.translatable(
                         "command.valhalla-echoes.clan.reputation.add",
@@ -285,7 +295,7 @@ public final class ClanCommand {
                 ),
                 true
         );
-        return result.newValue();
+        return 1;
     }
 
     private static int resetAllPlayerReputation(CommandSourceStack source, ServerPlayer target) {

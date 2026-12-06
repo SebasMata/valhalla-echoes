@@ -78,8 +78,9 @@ public final class ClanReputationManager {
         ReputationChangeResult primary = data.addReputation(player.getUUID(), clan, delta);
 
         ReputationChangeResult rivalResult = null;
-        if (applyRivalry && delta > 0) {
-            int rivalPenalty = calculateRivalPenalty(delta);
+        int actualGain = primary.actualDelta();
+        if (applyRivalry && actualGain > 0) {
+            int rivalPenalty = calculateRivalPenalty(actualGain);
             if (rivalPenalty < 0) {
                 VikingClan rivalClan = clan.getRival();
                 rivalResult = data.addReputation(player.getUUID(), rivalClan, rivalPenalty);

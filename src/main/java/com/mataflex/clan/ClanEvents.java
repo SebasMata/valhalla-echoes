@@ -14,9 +14,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.phys.AABB;
 
-import java.util.EnumSet;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Eventos del mundo que conectan el combate con la reputación de los clanes vikingos:
@@ -73,15 +71,24 @@ public final class ClanEvents {
         );
 
         if (!witnesses.isEmpty()) {
-            Set<VikingClan> witnessedClans = EnumSet.noneOf(VikingClan.class);
+            MysticalVikingEntity closestWitness = null;
+            double closestDistSq = Double.MAX_VALUE;
             for (MysticalVikingEntity witness : witnesses) {
-                witnessedClans.add(witness.getClan());
+                double distSq = witness.distanceToSqr(draugr);
+                if (distSq < closestDistSq) {
+                    closestDistSq = distSq;
+                    closestWitness = witness;
+                }
                 if (!witness.isTemporarilyAngryAt(killer)) {
                     witness.celebrateAt(deathPos, CELEBRATION_DURATION_TICKS);
                 }
             }
-            for (VikingClan clan : witnessedClans) {
-                ClanReputationManager.addGameplayReputation(killer, clan, DRAUGR_KILL_WITNESSED_REPUTATION);
+            if (closestWitness != null) {
+                ClanReputationManager.addGameplayReputation(
+                        killer,
+                        closestWitness.getClan(),
+                        DRAUGR_KILL_WITNESSED_REPUTATION
+                );
             }
         } else {
             ClanVillageManager.getTerritorialClan(level, deathPos).ifPresent(territorialClan ->

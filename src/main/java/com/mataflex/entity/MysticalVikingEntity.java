@@ -276,6 +276,10 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
                 long gameTime = serverLevel.getGameTime();
                 long lastPenalty = this.lastHurtPenaltyTicks.getOrDefault(player.getUUID(), Long.MIN_VALUE);
                 if (gameTime - lastPenalty >= HURT_PENALTY_COOLDOWN_TICKS) {
+                    if (this.lastHurtPenaltyTicks.size() > 8) {
+                        this.lastHurtPenaltyTicks.values()
+                                .removeIf(tick -> gameTime - tick >= HURT_PENALTY_COOLDOWN_TICKS);
+                    }
                     this.lastHurtPenaltyTicks.put(player.getUUID(), gameTime);
                     ClanReputationManager.addGameplayReputation(
                             player,
@@ -350,10 +354,11 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
             }
 
             this.offeringCooldownTicks = OFFERING_COOLDOWN_TICKS;
+            int offeringValue = offeringRep.getAsInt();
             var outcome = ClanReputationManager.addGameplayReputation(
                     serverPlayer,
                     clan,
-                    offeringRep.getAsInt()
+                    offeringValue
             );
             ClanReputationLevel levelAfter = outcome.primary().newLevel();
 
@@ -363,7 +368,7 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
                     ? CustomSounds.VIKING_CELEBRATE
                     : CustomSounds.VIKING_ADMIRING);
 
-            ClanOfferings.grantReciprocalGift(serverLevel, this, serverPlayer, levelAfter);
+            ClanOfferings.grantReciprocalGift(serverLevel, this, serverPlayer, levelAfter, offeringValue);
             return InteractionResult.SUCCESS;
         }
 
