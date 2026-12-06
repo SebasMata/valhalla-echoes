@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/download.css?v=20261123">
+    <link rel="stylesheet" href="styles/download.css?v=20261206">
 </head>
 <body>
 
@@ -40,14 +40,20 @@
         <div class="plate-group">
             <span class="metal-plate">
                 <span class="plate-rivet"></span>
-                <span class="plate-key">REPOSITORY</span>
-                <span class="plate-val">GITHUB RELEASES</span>
+                <span class="plate-key">SOURCE</span>
+                <span class="plate-val" data-release-source>MODRINTH &amp; GITHUB</span>
                 <span class="plate-rivet"></span>
             </span>
             <span class="metal-plate plate-gold">
                 <span class="plate-rivet"></span>
                 <span class="plate-key">LATEST</span>
-                <span class="plate-val">v0.6.2-beta (MC 26.3)</span>
+                <span class="plate-val"><span data-release-version>0.6.3-beta</span> (MC <span data-release-mc>26.3</span>)</span>
+                <span class="plate-rivet"></span>
+            </span>
+            <span class="metal-plate" data-project-downloads-plate hidden>
+                <span class="plate-rivet"></span>
+                <span class="plate-key">DOWNLOADS</span>
+                <span class="plate-val" data-project-downloads>795</span>
                 <span class="plate-rivet"></span>
             </span>
         </div>
@@ -67,7 +73,7 @@
         <div class="section-heading">
             <div class="eyebrow">ARTIFACT RETRIEVAL // DIRECT .JAR</div>
             <h1>Download The Mod</h1>
-            <p>Select a build below to download the compiled <code>.jar</code> directly from GitHub Releases, or browse verified builds on Modrinth.</p>
+            <p>Select a build below to download the compiled <code>.jar</code> directly from Modrinth or GitHub Releases, or inspect the version changelog.</p>
         </div>
 
         <div class="forged-console">
@@ -81,7 +87,7 @@
                     <img src="resources/axe_icon.png" alt="Mystical Axe" class="pixel-icon-sm">
                     <span>PACKAGE SELECTOR // VALHALLA-ECHOES</span>
                 </div>
-                <span class="topbar-tag" id="meta-channel">CHANNEL: BETA</span>
+                <span class="topbar-tag" id="meta-channel" data-selected-channel>CHANNEL: BETA</span>
             </div>
 
             <div class="console-body">
@@ -89,29 +95,30 @@
                     <div class="select-group">
                         <label for="mod-version" class="field-label">SELECT MOD VERSION</label>
                         <div class="select-box">
-                            <select class="version-select" id="mod-version">
-                                <option value="0.6.2-beta" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA">v0.6.2-beta &mdash; Minecraft 26.3 (Latest)</option>
-                                <option value="0.6.1-beta" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA">v0.6.1-beta &mdash; Minecraft 26.3</option>
-                                <option value="0.5.1-beta" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA">v0.5.1-beta &mdash; Minecraft 26.3</option>
-                                <option value="0.5.0-beta" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA">v0.5.0-beta &mdash; Minecraft 26.3</option>
-                                <option value="0.4.0-alpha" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="ALPHA">v0.4.0-alpha &mdash; Minecraft 1.21.11</option>
-                                <option value="0.3.1-alpha" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="ALPHA">v0.3.1-alpha &mdash; Minecraft 1.21.11</option>
-                                <option value="0.3.0-alpha" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="ALPHA">v0.3.0-alpha &mdash; Minecraft 1.21.11</option>
-                                <option value="0.2.4-pre-alpha" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="PRE-ALPHA">v0.2.4-pre-alpha &mdash; Minecraft 1.21.11</option>
-                                <option value="0.2.3-pre-alpha" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="PRE-ALPHA">v0.2.3-pre-alpha &mdash; Minecraft 1.21.11</option>
-                                <option value="0.2.2-pre-alpha" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="PRE-ALPHA">v0.2.2-pre-alpha &mdash; Minecraft 1.21.11</option>
+                            <select class="version-select" id="mod-version" data-release-select>
+                                <option value="0.6.3-beta" data-id="EMAtMNzz" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Dec 6, 2026" data-size="318 KB" data-filename="valhalla-echoes-v0.6.3-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/EMAtMNzz/valhalla-echoes-v0.6.3-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/EMAtMNzz" data-notes="Maintenance update focused on stability, combat and village balancing, full enchantment support, 64 clan banner color translations across 11 languages, and zero-warning builds.">0.6.3-beta &mdash; Minecraft 26.3 (Latest)</option>
+                                <option value="0.6.2-beta" data-id="3nQAQxgO" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Nov 23, 2026" data-size="307 KB" data-filename="valhalla-echoes-v0.6.2-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/3nQAQxgO/valhalla-echoes-v0.6.2-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/3nQAQxgO" data-notes="Viking Clan reputation &amp; affiliation system, clan offerings, 3D clan Targe Shields, and /clan management commands.">0.6.2-beta &mdash; Minecraft 26.3</option>
+                                <option value="0.6.1-beta" data-id="rMd5GOur" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Nov 16, 2026" data-size="251 KB" data-filename="valhalla-echoes-v0.6.1-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/rMd5GOur/valhalla-echoes-v0.6.1-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/rMd5GOur" data-notes="Clan Banners &amp; Heraldry update adding Wolf, Raven, Bear, and Serpent regional banners and Loom patterns.">0.6.1-beta &mdash; Minecraft 26.3</option>
+                                <option value="0.5.1-beta" data-id="9ZujofGx" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Nov 14, 2026" data-size="222 KB" data-filename="valhalla-echoes-v0.5.1-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/9ZujofGx/valhalla-echoes-v0.5.1-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/9ZujofGx" data-notes="Added full localization support for 8 new languages (11 languages total).">0.5.1-beta &mdash; Minecraft 26.3</option>
+                                <option value="0.5.0-beta" data-id="aY1x7dtE" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Nov 12, 2026" data-size="214 KB" data-filename="valhalla-echoes-v0.5.0-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/aY1x7dtE/valhalla-echoes-v0.5.0-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/aY1x7dtE" data-notes="Native port to Minecraft 26.3 (Java 25+, Fabric Loader 0.20.1+).">0.5.0-beta &mdash; Minecraft 26.3</option>
+                                <option value="0.4.0-alpha" data-id="lBBBGuD0" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="ALPHA" data-date="Jun 4, 2026" data-size="213 KB" data-filename="valhalla-echoes-v0.4.0-alpha.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/lBBBGuD0/valhalla-echoes-v0.4.0-alpha.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/lBBBGuD0" data-notes="Legacy Minecraft 1.21.11 alpha release.">0.4.0-alpha &mdash; Minecraft 1.21.11</option>
+                                <option value="0.3.1-alpha" data-id="dyOYl3lr" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="ALPHA" data-date="May 8, 2026" data-size="204 KB" data-filename="valhalla-echoes-v0.3.1-alpha.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/dyOYl3lr/valhalla-echoes-v0.3.1-alpha.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/dyOYl3lr" data-notes="Legacy Minecraft 1.21.11 alpha release.">0.3.1-alpha &mdash; Minecraft 1.21.11</option>
+                                <option value="0.3.0-alpha" data-id="qpq2mKeO" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="ALPHA" data-date="Apr 8, 2026" data-size="186 KB" data-filename="valhalla-echoes-v0.3.0-alpha.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/qpq2mKeO/valhalla-echoes-v0.3.0-alpha.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/qpq2mKeO" data-notes="Legacy Minecraft 1.21.11 alpha release.">0.3.0-alpha &mdash; Minecraft 1.21.11</option>
+                                <option value="0.2.4-pre-alpha" data-id="yL1iCsTL" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="PRE-ALPHA" data-date="Mar 9, 2026" data-size="150 KB" data-filename="valhalla-echoes-v0.2.4-pre-alpha.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/yL1iCsTL/valhalla-echoes-v0.2.4-pre-alpha.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/yL1iCsTL" data-notes="Early pre-alpha archive build for Minecraft 1.21.11.">0.2.4-pre-alpha &mdash; Minecraft 1.21.11</option>
+                                <option value="0.2.3-pre-alpha" data-id="XFd7vgpC" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="PRE-ALPHA" data-date="Feb 20, 2026" data-size="133 KB" data-filename="valhalla-echoes-v0.2.3-pre-alpha.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/XFd7vgpC/valhalla-echoes-v0.2.3-pre-alpha.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/XFd7vgpC" data-notes="Early pre-alpha archive build for Minecraft 1.21.11.">0.2.3-pre-alpha &mdash; Minecraft 1.21.11</option>
+                                <option value="0.2.2-pre-alpha" data-id="v63oTzRV" data-mc="1.21.11" data-loader="Fabric 0.18.4+" data-java="Java 21+" data-channel="PRE-ALPHA" data-date="Feb 16, 2026" data-size="125 KB" data-filename="valhalla-echoes-v0.2.2-pre-alpha.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/v63oTzRV/valhalla-echoes-v0.2.2-pre-alpha.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/v63oTzRV" data-notes="Early pre-alpha archive build for Minecraft 1.21.11.">0.2.2-pre-alpha &mdash; Minecraft 1.21.11</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="action-group">
-                        <a href="#" class="btn btn-crimson" id="download-btn">
-                            <span class="btn-label" id="download-btn-label">Download v0.6.2-beta</span>
-                            <span class="btn-sub">Direct GitHub Release (.JAR)</span>
+                        <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/EMAtMNzz/valhalla-echoes-v0.6.3-beta.jar" class="btn btn-crimson" id="download-btn" data-selected-download-link>
+                            <span class="btn-label">Download <span id="download-btn-label" data-selected-version>0.6.3-beta</span></span>
+                            <span class="btn-sub" data-selected-download-sub>Direct .JAR &bull; 318 KB &bull; Modrinth CDN</span>
                         </a>
-                        <a href="https://modrinth.com/mod/valhalla-echoes/versions" class="btn btn-forged" target="_blank" rel="noopener noreferrer">
-                            <span class="btn-label">Modrinth Archive</span>
-                            <span class="btn-sub">All Hosted Versions &nearr;</span>
+                        <a href="https://modrinth.com/mod/valhalla-echoes/version/EMAtMNzz" class="btn btn-forged" id="modrinth-version-btn" target="_blank" rel="noopener noreferrer" data-selected-modrinth-link>
+                            <span class="btn-label" data-selected-modrinth-label>View on Modrinth</span>
+                            <span class="btn-sub" data-selected-modrinth-sub>Version Page &amp; Changelog &nearr;</span>
                         </a>
                     </div>
                 </div>
@@ -120,13 +127,20 @@
                 <div class="spec-ledger">
                     <div class="spec-cell">
                         <span class="spec-k">MINECRAFT VERSION</span>
-                        <span class="spec-v" id="meta-mc">26.3</span>
+                        <span class="spec-v" id="meta-mc" data-selected-mc>26.3</span>
                     </div>
                     <div class="spec-cell">
-                        <span class="spec-k">REQUIRED LOADER</span>
-                        <span class="spec-v" id="meta-loader">Fabric 0.20.1+</span>
+                        <span class="spec-k">REQUIRED RUNTIME</span>
+                        <span class="spec-v" id="meta-loader" data-selected-loader>Fabric 0.20.1+ / Java 25+</span>
                     </div>
-
+                    <div class="spec-cell">
+                        <span class="spec-k">PUBLISHED &amp; SIZE</span>
+                        <span class="spec-v" id="meta-published" data-selected-published>Dec 6, 2026 &bull; 318 KB</span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="spec-k">PACKAGE FILE</span>
+                        <span class="spec-v mono-file" id="meta-file" data-selected-filename>valhalla-echoes-v0.6.3-beta.jar</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -139,24 +153,24 @@
         <span class="divider-line"></span>
     </div>
 
-    <!-- REQUIRED DEPENDENCIES & QUICK CHECKLIST -->
+    <!-- REQUIRED DEPENDENCIES & SELECTED RELEASE NOTES -->
     <section class="requirements-section">
         <div class="req-grid">
             <div class="req-panel">
                 <div class="eyebrow">MANDATORY PREREQUISITES</div>
                 <h3>Required Dependencies</h3>
-                <p>Before placing the <code>.jar</code> inside your <code>.minecraft/mods</code> folder, verify that your client environment has the matching loader and API installed:</p>
+                <p>Before placing the <code>.jar</code> inside your <code>.minecraft/mods</code> folder, verify that your client environment has the matching loader, runtime, and API installed:</p>
                 <div class="dep-list">
                     <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer" class="dep-row">
                         <div class="dep-info">
                             <strong>Fabric Loader (0.20.1+)</strong>
-                            <span>Official mod loader for Minecraft 26.3</span>
+                            <span>Official mod loader for Minecraft <span data-release-mc>26.3</span> (requires <strong>Java 25+</strong>)</span>
                         </div>
                         <span class="dep-link">GET INSTALLER &nearr;</span>
                     </a>
                     <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer" class="dep-row">
                         <div class="dep-info">
-                            <strong>Fabric API (0.166.2+26.3)</strong>
+                            <strong>Fabric API (&gt;=0.166.2+26.3)</strong>
                             <span>Required core library placed in <code>.minecraft/mods</code></span>
                         </div>
                         <span class="dep-link">MODRINTH &nearr;</span>
@@ -165,70 +179,251 @@
             </div>
 
             <div class="req-panel">
-                <div class="eyebrow">RELEASE MATRIX</div>
-                <h3>Version Compatibility</h3>
-                <div class="matrix-table-wrap">
-                    <table class="matrix-table">
-                        <thead>
-                            <tr>
-                                <th>Mod Release</th>
-                                <th>Minecraft</th>
-                                <th>Java</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="row-active">
-                                <td><code>v0.6.2-beta</code></td>
-                                <td><code>26.3</code></td>
-                                <td><code>25+</code></td>
-                                <td><span class="status-tag tag-latest">LATEST</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>v0.6.1-beta</code></td>
-                                <td><code>26.3</code></td>
-                                <td><code>25+</code></td>
-                                <td><span class="status-tag">SUPPORTED</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>v0.5.1-beta</code></td>
-                                <td><code>26.3</code></td>
-                                <td><code>25+</code></td>
-                                <td><span class="status-tag">SUPPORTED</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>v0.5.0-beta</code></td>
-                                <td><code>26.3</code></td>
-                                <td><code>25+</code></td>
-                                <td><span class="status-tag">SUPPORTED</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>v0.4.0-alpha</code></td>
-                                <td><code>1.21.11</code></td>
-                                <td><code>21+</code></td>
-                                <td><span class="status-tag">LEGACY</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>v0.3.1-alpha</code></td>
-                                <td><code>1.21.11</code></td>
-                                <td><code>21+</code></td>
-                                <td><span class="status-tag">LEGACY</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>v0.3.0-alpha</code></td>
-                                <td><code>1.21.11</code></td>
-                                <td><code>21+</code></td>
-                                <td><span class="status-tag">LEGACY</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>v0.2.x-pre-alpha</code></td>
-                                <td><code>1.21.11</code></td>
-                                <td><code>21+</code></td>
-                                <td><span class="status-tag">ARCHIVE</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="eyebrow">SELECTED BUILD CHANGELOG</div>
+                <h3 data-selected-notes-title>Release Notes &mdash; 0.6.3-beta</h3>
+                <div class="release-notes-body" data-selected-notes-body>
+                    <p>Maintenance update focused on stability, combat and village balancing, full enchantment support, 64 clan banner color translations across 11 languages, and zero-warning builds.</p>
                 </div>
+            </div>
+        </div>
+
+        <!-- FULL-WIDTH VERSION ARCHIVE TABLE -->
+        <div class="req-panel archive-panel">
+            <div class="eyebrow">RELEASE ARCHIVE // DIRECT DOWNLOADS &amp; NOTES</div>
+            <h3>Available Versions</h3>
+            <div class="matrix-table-wrap">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Mod Release &amp; Notes</th>
+                            <th>Minecraft</th>
+                            <th>Published &amp; Size</th>
+                            <th>Downloads</th>
+                        </tr>
+                    </thead>
+                    <tbody data-release-list>
+                        <tr class="row-active">
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.6.3-beta</code>
+                                    <span class="status-tag tag-latest">LATEST</span>
+                                </div>
+                                <div class="matrix-note">Maintenance update focused on stability, combat and village balancing, full enchantment support, and 11-language banner translations.</div>
+                            </td>
+                            <td>
+                                <code>26.3</code>
+                                <div class="matrix-sub">Java 25+</div>
+                            </td>
+                            <td><span class="matrix-date">Dec 6, 2026 &bull; 318 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/EMAtMNzz/valhalla-echoes-v0.6.3-beta.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/EMAtMNzz" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.6.2-beta</code>
+                                    <span class="status-tag">BETA</span>
+                                </div>
+                                <div class="matrix-note">Viking Clan reputation &amp; affiliation system, clan offerings, 3D clan Targe Shields, and /clan commands.</div>
+                            </td>
+                            <td>
+                                <code>26.3</code>
+                                <div class="matrix-sub">Java 25+</div>
+                            </td>
+                            <td><span class="matrix-date">Nov 23, 2026 &bull; 307 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/3nQAQxgO/valhalla-echoes-v0.6.2-beta.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/3nQAQxgO" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.6.1-beta</code>
+                                    <span class="status-tag">BETA</span>
+                                </div>
+                                <div class="matrix-note">Clan Banners &amp; Heraldry update adding Wolf, Raven, Bear, and Serpent regional banners and Loom patterns.</div>
+                            </td>
+                            <td>
+                                <code>26.3</code>
+                                <div class="matrix-sub">Java 25+</div>
+                            </td>
+                            <td><span class="matrix-date">Nov 16, 2026 &bull; 251 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/rMd5GOur/valhalla-echoes-v0.6.1-beta.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/rMd5GOur" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.5.1-beta</code>
+                                    <span class="status-tag">BETA</span>
+                                </div>
+                                <div class="matrix-note">Added full localization support for 8 new languages (11 languages total).</div>
+                            </td>
+                            <td>
+                                <code>26.3</code>
+                                <div class="matrix-sub">Java 25+</div>
+                            </td>
+                            <td><span class="matrix-date">Nov 14, 2026 &bull; 222 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/9ZujofGx/valhalla-echoes-v0.5.1-beta.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/9ZujofGx" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.5.0-beta</code>
+                                    <span class="status-tag">BETA</span>
+                                </div>
+                                <div class="matrix-note">Native port to Minecraft 26.3 (Java 25+, Fabric Loader 0.20.1+).</div>
+                            </td>
+                            <td>
+                                <code>26.3</code>
+                                <div class="matrix-sub">Java 25+</div>
+                            </td>
+                            <td><span class="matrix-date">Nov 12, 2026 &bull; 214 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/aY1x7dtE/valhalla-echoes-v0.5.0-beta.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/aY1x7dtE" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.4.0-alpha</code>
+                                    <span class="status-tag">LEGACY</span>
+                                </div>
+                                <div class="matrix-note">Legacy Minecraft 1.21.11 alpha release.</div>
+                            </td>
+                            <td>
+                                <code>1.21.11</code>
+                                <div class="matrix-sub">Java 21+</div>
+                            </td>
+                            <td><span class="matrix-date">Jun 4, 2026 &bull; 213 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/lBBBGuD0/valhalla-echoes-v0.4.0-alpha.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/lBBBGuD0" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.3.1-alpha</code>
+                                    <span class="status-tag">LEGACY</span>
+                                </div>
+                                <div class="matrix-note">Legacy Minecraft 1.21.11 alpha release.</div>
+                            </td>
+                            <td>
+                                <code>1.21.11</code>
+                                <div class="matrix-sub">Java 21+</div>
+                            </td>
+                            <td><span class="matrix-date">May 8, 2026 &bull; 204 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/dyOYl3lr/valhalla-echoes-v0.3.1-alpha.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/dyOYl3lr" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.3.0-alpha</code>
+                                    <span class="status-tag">LEGACY</span>
+                                </div>
+                                <div class="matrix-note">Legacy Minecraft 1.21.11 alpha release.</div>
+                            </td>
+                            <td>
+                                <code>1.21.11</code>
+                                <div class="matrix-sub">Java 21+</div>
+                            </td>
+                            <td><span class="matrix-date">Apr 8, 2026 &bull; 186 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/qpq2mKeO/valhalla-echoes-v0.3.0-alpha.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/qpq2mKeO" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.2.4-pre-alpha</code>
+                                    <span class="status-tag">LEGACY</span>
+                                </div>
+                                <div class="matrix-note">Early pre-alpha archive build for Minecraft 1.21.11.</div>
+                            </td>
+                            <td>
+                                <code>1.21.11</code>
+                                <div class="matrix-sub">Java 21+</div>
+                            </td>
+                            <td><span class="matrix-date">Mar 9, 2026 &bull; 150 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/yL1iCsTL/valhalla-echoes-v0.2.4-pre-alpha.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/yL1iCsTL" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.2.3-pre-alpha</code>
+                                    <span class="status-tag">LEGACY</span>
+                                </div>
+                                <div class="matrix-note">Early pre-alpha archive build for Minecraft 1.21.11.</div>
+                            </td>
+                            <td>
+                                <code>1.21.11</code>
+                                <div class="matrix-sub">Java 21+</div>
+                            </td>
+                            <td><span class="matrix-date">Feb 20, 2026 &bull; 133 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/XFd7vgpC/valhalla-echoes-v0.2.3-pre-alpha.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/XFd7vgpC" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="matrix-ver-line">
+                                    <code>0.2.2-pre-alpha</code>
+                                    <span class="status-tag">LEGACY</span>
+                                </div>
+                                <div class="matrix-note">Early pre-alpha archive build for Minecraft 1.21.11.</div>
+                            </td>
+                            <td>
+                                <code>1.21.11</code>
+                                <div class="matrix-sub">Java 21+</div>
+                            </td>
+                            <td><span class="matrix-date">Feb 16, 2026 &bull; 125 KB</span></td>
+                            <td>
+                                <div class="matrix-actions">
+                                    <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/v63oTzRV/valhalla-echoes-v0.2.2-pre-alpha.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
+                                    <a href="https://modrinth.com/mod/valhalla-echoes/version/v63oTzRV" class="matrix-link" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
@@ -267,35 +462,10 @@
     </div>
     <div class="footer-bottom">
         <span>LICENSE: MIT</span>
-        <span>MINECRAFT 26.3 // FABRIC</span>
+        <span>MINECRAFT <span data-release-mc>26.3</span> // FABRIC</span>
     </div>
 </footer>
 
-<script>
-    const versionSelect = document.getElementById('mod-version');
-    const downloadBtn = document.getElementById('download-btn');
-    const downloadBtnLabel = document.getElementById('download-btn-label');
-    const metaMc = document.getElementById('meta-mc');
-    const metaLoader = document.getElementById('meta-loader');
-    const metaChannel = document.getElementById('meta-channel');
-
-    function updateDownloadLink() {
-        const selectedOption = versionSelect.options[versionSelect.selectedIndex];
-        const version = versionSelect.value;
-        const mcVersion = selectedOption.getAttribute('data-mc');
-        const loaderVersion = selectedOption.getAttribute('data-loader');
-        const channel = selectedOption.getAttribute('data-channel');
-        const fileName = `valhalla-echoes-v${version}.jar`;
-
-        downloadBtn.href = `https://github.com/SebasMata/valhalla-echoes/releases/download/v${version}/${fileName}`;
-        downloadBtnLabel.textContent = `Download v${version}`;
-        metaMc.textContent = mcVersion;
-        metaLoader.textContent = loaderVersion;
-        metaChannel.textContent = `CHANNEL: ${channel}`;
-    }
-
-    versionSelect.addEventListener('change', updateDownloadLink);
-    updateDownloadLink();
-</script>
+<script src="scripts/releases.js" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/index.css?v=20261123b">
+    <link rel="stylesheet" href="styles/index.css?v=20261206">
 </head>
 
 <body>
@@ -41,19 +41,25 @@
             <span class="metal-plate">
                 <span class="plate-rivet"></span>
                 <span class="plate-key">MC</span>
-                <span class="plate-val">26.3</span>
+                <span class="plate-val" data-release-mc>26.3</span>
                 <span class="plate-rivet"></span>
             </span>
             <span class="metal-plate">
                 <span class="plate-rivet"></span>
                 <span class="plate-key">LOADER</span>
-                <span class="plate-val">FABRIC 0.20.1+</span>
+                <span class="plate-val" data-release-loader>FABRIC 0.20.1+</span>
                 <span class="plate-rivet"></span>
             </span>
             <span class="metal-plate plate-gold">
                 <span class="plate-rivet"></span>
                 <span class="plate-key">BUILD</span>
-                <span class="plate-val">v0.6.2-beta</span>
+                <span class="plate-val" data-release-version>0.6.3-beta</span>
+                <span class="plate-rivet"></span>
+            </span>
+            <span class="metal-plate" data-project-downloads-plate hidden>
+                <span class="plate-rivet"></span>
+                <span class="plate-key">DOWNLOADS</span>
+                <span class="plate-val" data-project-downloads>795</span>
                 <span class="plate-rivet"></span>
             </span>
         </div>
@@ -65,13 +71,13 @@
         <p class="subtitle">Awaken the legends of the North in a dark, mystical Norse adventure</p>
 
         <div class="button-group">
-            <a href="download.html" class="btn btn-crimson">
-                <span class="btn-label">Download v0.6.2-beta</span>
-                <span class="btn-sub">.JAR &bull; Minecraft 26.3</span>
+            <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/EMAtMNzz/valhalla-echoes-v0.6.3-beta.jar" class="btn btn-crimson" data-release-download-link>
+                <span class="btn-label">Download <span data-release-version>0.6.3-beta</span></span>
+                <span class="btn-sub">.JAR &bull; MC <span data-release-mc>26.3</span> &bull; <span data-release-size>318 KB</span></span>
             </a>
-            <a href="https://modrinth.com/mod/valhalla-echoes" class="btn btn-forged" target="_blank" rel="noopener noreferrer">
+            <a href="https://modrinth.com/mod/valhalla-echoes/version/EMAtMNzz" class="btn btn-forged" target="_blank" rel="noopener noreferrer" data-release-modrinth-link>
                 <span class="btn-label">Get it on Modrinth</span>
-                <span class="btn-sub">Official Listing</span>
+                <span class="btn-sub">Released <span data-release-date>Dec 6, 2026</span> &nearr;</span>
             </a>
         </div>
     </div>
@@ -85,21 +91,21 @@
             <div class="editorial-copy">
                 <div class="eyebrow">CHRONICLES OF THE NORTH // 26.3 PORT</div>
                 <h1 class="editorial-title">About The Mod</h1>
-                <p class="lead-paragraph">Welcome to <strong>Valhalla Echoes</strong>. This mod brings ancient Norse mythology directly into your Minecraft <strong>26.3</strong> world. Explore snowbound settlements ruled by four rival Viking clans, build world-persistent reputation through offerings and Draugr hunts, and forge legendary runic weaponry and armor.</p>
+                <p class="lead-paragraph">Welcome to <strong>Valhalla Echoes</strong>. This mod brings ancient Norse mythology directly into your Minecraft <strong data-release-mc>26.3</strong> world. Explore snowbound settlements ruled by four rival Viking clans, build world-persistent reputation through offerings and Draugr hunts, and forge legendary runic weaponry and armor.</p>
                 <p>Built natively for the unobfuscated Minecraft 26.3 architecture on Fabric, Valhalla Echoes expands surface exploration and melee combat with populated clan villages, reputation-driven Viking AI, 3D clan Targe Shields with timed parrying, and high-tier equipment progression.</p>
 
                 <div class="spec-ledger">
                     <div class="spec-item">
                         <span class="spec-k">LATEST RELEASE</span>
-                        <span class="spec-v">v0.6.2-beta</span>
+                        <span class="spec-v" data-release-version>0.6.3-beta</span>
                     </div>
                     <div class="spec-item">
                         <span class="spec-k">TARGET VERSION</span>
-                        <span class="spec-v">Java 26.3</span>
+                        <span class="spec-v">Minecraft <span data-release-mc>26.3</span></span>
                     </div>
                     <div class="spec-item">
                         <span class="spec-k">RUNTIME</span>
-                        <span class="spec-v">Java 25+ / Fabric</span>
+                        <span class="spec-v"><span data-release-java>Java 25+</span> / Fabric</span>
                     </div>
                 </div>
             </div>
@@ -334,11 +340,11 @@
         <span class="divider-line"></span>
     </div>
 
-    <!-- VIKING CLAN SYSTEM SECTION (v0.6.2-BETA) -->
+    <!-- VIKING CLAN SYSTEM SECTION -->
     <section id="clans" class="clans-section">
         <div class="clans-header-row">
             <div class="section-heading">
-                <div class="eyebrow">NEW IN v0.6.2-BETA // FACTION ALLEGIANCE &amp; REPUTATION</div>
+                <div class="eyebrow">FACTION ALLEGIANCE &amp; REPUTATION // FOUR RIVAL CLANS</div>
                 <h2>The Four Viking Clans</h2>
             </div>
             <p class="clans-intro">Every 512&times;512 territory in your world belongs to one of four rival clans. Earn world-persistent reputation by slaying Draugr and delivering clan offerings, unlock Ally blessings, and wield heraldic 3D clan shields.</p>
@@ -661,12 +667,12 @@
         <div class="section-heading">
             <div class="eyebrow">DEPLOYMENT INSTRUCTIONS</div>
             <h2>Installation Guide</h2>
-            <p>Follow these steps to install <strong>Valhalla Echoes</strong> for Minecraft Java Edition <strong>26.3</strong>:</p>
+            <p>Follow these steps to install <strong>Valhalla Echoes</strong> for Minecraft Java Edition <strong data-release-mc>26.3</strong>:</p>
         </div>
 
         <div class="launcher-panel">
             <div class="launcher-topbar">
-                <span class="topbar-title">FABRIC DEPLOYMENT // MINECRAFT 26.3 (JAVA 25+)</span>
+                <span class="topbar-title">FABRIC DEPLOYMENT // MINECRAFT <span data-release-mc>26.3</span> (<span data-release-java>JAVA 25+</span>)</span>
                 <span class="topbar-status">STATUS: READY</span>
             </div>
 
@@ -675,7 +681,7 @@
                     <div class="step-num">01</div>
                     <div class="step-body">
                         <div class="step-title">Install Fabric Loader</div>
-                        <p>Download and run the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric Installer</a> for <strong>Minecraft 26.3</strong> (requires <strong>Java 25+</strong>).</p>
+                        <p>Download and run the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric Installer</a> (<strong data-release-loader>Fabric 0.20.1+</strong>) for <strong>Minecraft <span data-release-mc>26.3</span></strong> (requires <strong data-release-java>Java 25+</strong>).</p>
                     </div>
                 </div>
 
@@ -683,7 +689,7 @@
                     <div class="step-num">02</div>
                     <div class="step-body">
                         <div class="step-title">Add Required Dependency</div>
-                        <p>Download the latest <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric API (26.3)</a> and place it inside your mods directory:</p>
+                        <p>Download <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric API (&gt;=0.166.2+26.3)</a> and place it inside your mods directory:</p>
                         <div class="cmd-box">
                             <code id="path-mods-1">.minecraft/mods</code>
                             <button type="button" class="copy-btn" data-copy=".minecraft/mods">COPY PATH</button>
@@ -695,10 +701,10 @@
                     <div class="step-num">03</div>
                     <div class="step-body">
                         <div class="step-title">Download Valhalla Echoes</div>
-                        <p>Download the <a href="download.html" class="dep-badge dep-crimson">Valhalla Echoes (v0.6.2-beta)</a> release package.</p>
+                        <p>Download the <a href="download.html" class="dep-badge dep-crimson">Valhalla Echoes (<span data-release-version>0.6.3-beta</span>)</a> release package.</p>
                         <div class="cmd-box">
-                            <code>valhalla-echoes-v0.6.2-beta.jar</code>
-                            <button type="button" class="copy-btn" data-copy="valhalla-echoes-v0.6.2-beta.jar">COPY FILENAME</button>
+                            <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code>
+                            <button type="button" class="copy-btn" data-copy="valhalla-echoes-v0.6.3-beta.jar" data-release-copy-filename>COPY FILENAME</button>
                         </div>
                     </div>
                 </div>
@@ -707,7 +713,7 @@
                     <div class="step-num">04</div>
                     <div class="step-body">
                         <div class="step-title">Deploy to Mods Folder &amp; Launch</div>
-                        <p>Move <code>valhalla-echoes-v0.6.2-beta.jar</code> into <code>.minecraft/mods</code>, select the <strong>fabric-loader-26.3</strong> profile in your launcher, and start the game.</p>
+                        <p>Move <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code> into <code>.minecraft/mods</code>, select the <strong>fabric-loader-<span data-release-mc>26.3</span></strong> profile in your launcher, and start the game.</p>
                     </div>
                 </div>
             </div>
@@ -749,9 +755,11 @@
     </div>
     <div class="footer-bottom">
         <span>LICENSE: MIT</span>
-        <span>MINECRAFT 26.3 // FABRIC</span>
+        <span>MINECRAFT <span data-release-mc>26.3</span> // FABRIC</span>
     </div>
 </footer>
+
+<script src="scripts/releases.js" defer></script>
 
 <script>
     document.querySelectorAll('.copy-btn').forEach(button => {
