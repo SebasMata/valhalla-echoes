@@ -38,6 +38,4 @@ public class ModArmorMaterials {
             ResourceKey.create(ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("equipment_asset")),
                     Identifier.fromNamespaceAndPath(ValhallaEchoes.MOD_ID, "mystical"))
     );
-
-    public static void load() {}
 }

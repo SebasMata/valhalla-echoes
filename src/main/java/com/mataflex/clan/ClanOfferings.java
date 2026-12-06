@@ -23,6 +23,8 @@ import java.util.OptionalInt;
  */
 public final class ClanOfferings {
 
+    public static final int MIN_RECIPROCAL_GIFT_REPUTATION = 6;
+
     private ClanOfferings() {
     }
 
@@ -83,15 +85,17 @@ public final class ClanOfferings {
 
     /**
      * Otorga una recompensa o bendición de clan al jugador cuando entrega una ofrenda
-     * con reputación {@link ClanReputationLevel#FRIENDLY} o {@link ClanReputationLevel#ALLY}.
+     * de valor suficiente ({@code offeringReputation >= 6}) con reputación
+     * {@link ClanReputationLevel#FRIENDLY} o {@link ClanReputationLevel#ALLY}.
      */
     public static void grantReciprocalGift(
             ServerLevel level,
             MysticalVikingEntity viking,
             ServerPlayer player,
-            ClanReputationLevel levelAfter
+            ClanReputationLevel levelAfter,
+            int offeringReputation
     ) {
-        if (!levelAfter.isAtLeastFriendly()) {
+        if (!levelAfter.isAtLeastFriendly() || offeringReputation < MIN_RECIPROCAL_GIFT_REPUTATION) {
             return;
         }
 

@@ -7,11 +7,11 @@
       "spawns": [
         {
           "type": "valhalla-echoes:mystical_viking",
-          "weight": 100,
+          "weight": 15,
           "count": {
             "type": "minecraft:uniform",
-            "min_inclusive": 2,
-            "max_inclusive": 4
+            "min_inclusive": 1,
+            "max_inclusive": 1
           }
         }
       ]

@@ -241,6 +241,10 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
     protected void customServerAiStep(@NonNull ServerLevel serverLevel) {
         // No invocamos super.customServerAiStep() porque Piglin.customServerAiStep() volvería a
         // ejecutar Brain.tick() y PiglinAi.updateActivity(), pisando la IA basada en reputación de clanes.
+        if (!this.clanInitialized) {
+            this.setClan(ClanVillageManager.getClanForPos(serverLevel, this.blockPosition()));
+        }
+
         if (this.offeringCooldownTicks > 0) {
             this.offeringCooldownTicks--;
         }
@@ -266,10 +270,16 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
                 return true;
             }
 
+            this.getMysticalBrain().eraseMemory(MemoryModuleType.CELEBRATE_LOCATION);
+
             if (attacker instanceof ServerPlayer player && !player.isCreative() && !player.isSpectator()) {
                 long gameTime = serverLevel.getGameTime();
                 long lastPenalty = this.lastHurtPenaltyTicks.getOrDefault(player.getUUID(), Long.MIN_VALUE);
                 if (gameTime - lastPenalty >= HURT_PENALTY_COOLDOWN_TICKS) {
+                    if (this.lastHurtPenaltyTicks.size() > 8) {
+                        this.lastHurtPenaltyTicks.values()
+                                .removeIf(tick -> gameTime - tick >= HURT_PENALTY_COOLDOWN_TICKS);
+                    }
                     this.lastHurtPenaltyTicks.put(player.getUUID(), gameTime);
                     ClanReputationManager.addGameplayReputation(
                             player,
@@ -344,10 +354,11 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
             }
 
             this.offeringCooldownTicks = OFFERING_COOLDOWN_TICKS;
+            int offeringValue = offeringRep.getAsInt();
             var outcome = ClanReputationManager.addGameplayReputation(
                     serverPlayer,
                     clan,
-                    offeringRep.getAsInt()
+                    offeringValue
             );
             ClanReputationLevel levelAfter = outcome.primary().newLevel();
 
@@ -357,7 +368,7 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
                     ? CustomSounds.VIKING_CELEBRATE
                     : CustomSounds.VIKING_ADMIRING);
 
-            ClanOfferings.grantReciprocalGift(serverLevel, this, serverPlayer, levelAfter);
+            ClanOfferings.grantReciprocalGift(serverLevel, this, serverPlayer, levelAfter, offeringValue);
             return InteractionResult.SUCCESS;
         }
 
@@ -466,7 +477,7 @@ public class MysticalVikingEntity extends Piglin implements ClanMember {
             @Nullable SpawnGroupData spawnGroupData
     ) {
         if (!this.clanInitialized) {
-            this.setClan(ClanVillageManager.getClanForPos(this.blockPosition()));
+            this.setClan(ClanVillageManager.getClanForPos(serverLevelAccessor, this.blockPosition()));
         }
 
         SpawnGroupData result = super.finalizeSpawn(serverLevelAccessor, difficultyInstance, entitySpawnReason, spawnGroupData);

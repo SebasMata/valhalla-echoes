@@ -1,6 +1,9 @@
 package com.mataflex.entity;
 
 import com.google.common.collect.ImmutableList;
+import com.mataflex.ValhallaEchoes;
+import com.mataflex.clan.VikingClan;
+import com.mataflex.clan.reputation.ClanReputationData;
 import com.mataflex.clan.reputation.ClanReputationLevel;
 import com.mataflex.clan.reputation.ClanReputationManager;
 import com.mataflex.item.ModItems;
@@ -42,6 +45,7 @@ public class MysticalVikingAi {
 
     private static final double TARGET_DETECTION_RANGE = 16.0D;
     private static final double TARGET_DISENGAGE_RANGE_SQ = 28.0D * 28.0D;
+    private static final double JEALOUS_RANGE_SQ = 14.0D * 14.0D;
 
     // === CONSTRUCCIÓN DEL CEREBRO ===
 
@@ -49,7 +53,7 @@ public class MysticalVikingAi {
         return List.of(
                 initCoreActivity(viking),
                 initIdleActivity(viking),
-                initFightActivity(viking),
+                initFightActivity(),
                 initCelebrateActivity()
         );
     }
@@ -80,7 +84,7 @@ public class MysticalVikingAi {
                 cast(StartAttacking.create(MysticalVikingAi::findNearestValidAttackTarget)),
                 new RunOne<MysticalVikingEntity>(ImmutableList.of(
                         Pair.of(cast(SetEntityLookTarget.create(EntityTypes.PLAYER, 8.0F)), 1),
-                        Pair.of(cast(SetEntityLookTarget.create(EntityTypes.PIGLIN, 8.0F)), 1),
+                        Pair.of(cast(SetEntityLookTarget.create(ValhallaEchoes.MYSTICAL_VIKING, 8.0F)), 1),
                         Pair.of(cast(new DoNothing(30, 60)), 1)
                 )),
                 new RunOne<MysticalVikingEntity>(ImmutableList.of(
@@ -90,16 +94,11 @@ public class MysticalVikingAi {
         ));
     }
 
-    private static ActivityData<MysticalVikingEntity> initFightActivity(MysticalVikingEntity viking) {
+    private static ActivityData<MysticalVikingEntity> initFightActivity() {
         return ActivityData.create(
                 Activity.FIGHT,
                 10,
                 ImmutableList.of(
-                        StopAttackingIfTargetInvalid.create(
-                                (level, target) -> shouldStopAttacking(level, viking, target),
-                                (level, mob, target) -> {},
-                                true
-                        ),
                         SetWalkTargetFromAttackTargetIfTargetOutOfReach.create(1.2F),
                         MeleeAttack.create(20)
                 ),
@@ -180,8 +179,11 @@ public class MysticalVikingAi {
         if (!(entity instanceof ServerPlayer player) || player.isCreative() || player.isSpectator()) {
             return false;
         }
-        ClanReputationLevel level = ClanReputationManager.getLevel(player, viking.getClan());
-        return level.isNeutral() && isHoldingOrWearingMythicalGear(player);
+        // Comprobación barata de equipo antes de consultar la reputación del jugador
+        if (!isHoldingOrWearingMythicalGear(player)) {
+            return false;
+        }
+        return ClanReputationManager.getLevel(player, viking.getClan()).isNeutral();
     }
 
     private static boolean seesJealousPlayer(MysticalVikingEntity viking) {
@@ -189,10 +191,24 @@ public class MysticalVikingAi {
         if (nearbyPlayers.isEmpty()) {
             return false;
         }
+        VikingClan clan = viking.getClan();
+        ClanReputationData reputationData = viking.level() instanceof ServerLevel serverLevel
+                ? ClanReputationData.get(serverLevel)
+                : null;
         for (Player player : nearbyPlayers.get()) {
-            if (player.distanceToSqr(viking) <= 14.0D * 14.0D
-                    && viking.hasLineOfSight(player)
-                    && shouldFeelJealousOf(viking, player)) {
+            if (!(player instanceof ServerPlayer serverPlayer)
+                    || serverPlayer.isCreative()
+                    || serverPlayer.isSpectator()) {
+                continue;
+            }
+            if (serverPlayer.distanceToSqr(viking) > JEALOUS_RANGE_SQ
+                    || !isHoldingOrWearingMythicalGear(serverPlayer)) {
+                continue;
+            }
+            ClanReputationLevel standing = reputationData != null
+                    ? reputationData.getLevel(serverPlayer.getUUID(), clan)
+                    : ClanReputationManager.getLevel(serverPlayer, clan);
+            if (standing.isNeutral() && viking.hasLineOfSight(serverPlayer)) {
                 return true;
             }
         }
@@ -264,23 +280,26 @@ public class MysticalVikingAi {
 
         double rangeSq = TARGET_DETECTION_RANGE * TARGET_DETECTION_RANGE;
         List<Player> nearbyPlayers = brain.getMemory(MemoryModuleType.NEAREST_PLAYERS).orElse(List.of());
+        VikingClan clan = viking.getClan();
+        ClanReputationData reputationData = nearbyPlayers.isEmpty() ? null : ClanReputationData.get(level);
 
-        // 3. Jugadores HOSTILES a la vista
+        // 3. Jugadores HOSTILES a la vista (comprobaciones baratas y reputación antes del raycast hasLineOfSight)
         ServerPlayer closestHostilePlayer = null;
         double closestHostileDistSq = rangeSq;
-        for (Player player : nearbyPlayers) {
-            if (!(player instanceof ServerPlayer serverPlayer)) {
-                continue;
-            }
-            if (!isValidTarget(level, viking, serverPlayer)) {
-                continue;
-            }
-            double distSq = viking.distanceToSqr(serverPlayer);
-            if (distSq <= closestHostileDistSq
-                    && viking.hasLineOfSight(serverPlayer)
-                    && ClanReputationManager.getLevel(serverPlayer, viking.getClan()).isHostile()) {
-                closestHostileDistSq = distSq;
-                closestHostilePlayer = serverPlayer;
+        if (reputationData != null) {
+            for (Player player : nearbyPlayers) {
+                if (!(player instanceof ServerPlayer serverPlayer)) {
+                    continue;
+                }
+                double distSq = viking.distanceToSqr(serverPlayer);
+                if (distSq > closestHostileDistSq || !isValidTarget(level, viking, serverPlayer)) {
+                    continue;
+                }
+                if (reputationData.getLevel(serverPlayer.getUUID(), clan).isHostile()
+                        && viking.hasLineOfSight(serverPlayer)) {
+                    closestHostileDistSq = distSq;
+                    closestHostilePlayer = serverPlayer;
+                }
             }
         }
         if (closestHostilePlayer != null) {
@@ -294,30 +313,32 @@ public class MysticalVikingAi {
         }
 
         // 4. Defensa activa de jugadores ALIADOS (atacar monstruos que estén combatiendo a un aliado)
-        for (Player player : nearbyPlayers) {
-            if (!(player instanceof ServerPlayer ally) || !ally.isAlive() || ally.isSpectator()) {
-                continue;
-            }
-            if (viking.distanceToSqr(ally) > rangeSq) {
-                continue;
-            }
-            if (!ClanReputationManager.getLevel(ally, viking.getClan()).isAlly()) {
-                continue;
-            }
+        if (reputationData != null) {
+            for (Player player : nearbyPlayers) {
+                if (!(player instanceof ServerPlayer ally) || !ally.isAlive() || ally.isSpectator()) {
+                    continue;
+                }
+                if (viking.distanceToSqr(ally) > rangeSq) {
+                    continue;
+                }
+                if (!reputationData.getLevel(ally.getUUID(), clan).isAlly()) {
+                    continue;
+                }
 
-            Optional<LivingEntity> threatToAlly = visibleEntities.get().findClosest(candidate -> {
-                if (!(candidate instanceof Monster monster)) {
-                    return false;
+                Optional<LivingEntity> threatToAlly = visibleEntities.get().findClosest(candidate -> {
+                    if (!(candidate instanceof Monster monster)) {
+                        return false;
+                    }
+                    if (!isValidTarget(level, viking, monster) || viking.distanceToSqr(monster) > rangeSq) {
+                        return false;
+                    }
+                    return monster.getTarget() == ally
+                            || ally.getLastHurtByMob() == monster
+                            || ally.getLastHurtMob() == monster;
+                });
+                if (threatToAlly.isPresent()) {
+                    return threatToAlly;
                 }
-                if (!isValidTarget(level, viking, monster) || viking.distanceToSqr(monster) > rangeSq) {
-                    return false;
-                }
-                return monster.getTarget() == ally
-                        || ally.getLastHurtByMob() == monster
-                        || ally.getLastHurtMob() == monster;
-            });
-            if (threatToAlly.isPresent()) {
-                return threatToAlly;
             }
         }
 
