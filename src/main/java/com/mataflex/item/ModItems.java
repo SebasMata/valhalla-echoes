@@ -3,7 +3,6 @@ package com.mataflex.item;
 import com.mataflex.ValhallaEchoes;
 import com.mataflex.clan.VikingClan;
 import com.mataflex.item.custom.HornedHelmetItem;
-import com.mataflex.item.custom.MysticalShovelItem;
 import com.mataflex.item.custom.TargeShieldItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -12,18 +11,25 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.entity.BannerPattern;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 
 public class ModItems {
@@ -58,7 +64,7 @@ public class ModItems {
     // ITEMS
     public static final Item SUSPICIOUS_SUBSTANCE = register("suspicious_substance", Item::new, new Item.Properties());
 
-    public static final Consumable REGENARATION_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
+    public static final Consumable REGENERATION_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 180 * 20, 1), 1.0f))
             .build();
 
@@ -67,7 +73,7 @@ public class ModItems {
             .build();
 
     public static final Item MYSTICAL_ESSENCE = register("mystical_essence", Item::new,
-            new Item.Properties().food(REGENERATION_FOOD_COMPONENT, REGENARATION_FOOD_CONSUMABLE_COMPONENT).rarity(Rarity.EPIC));
+            new Item.Properties().food(REGENERATION_FOOD_COMPONENT, REGENERATION_FOOD_CONSUMABLE_COMPONENT).rarity(Rarity.EPIC));
 
     public static final Item MYSTICAL_INGOT = register("mystical_ingot", Item::new, new Item.Properties().rarity(Rarity.EPIC));
 
@@ -95,12 +101,12 @@ public class ModItems {
 
     // MYSTICAL TOOL MATERIAL
     public static final ToolMaterial MYSTICAL_TOOL_MATERIAL = new ToolMaterial(
-            BlockTags.INCORRECT_FOR_WOODEN_TOOL,
+            BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
             8192,
             20F,
             1.5F,
             15,
-            ToolMaterial.DIAMOND.repairItems()
+            ModArmorMaterials.REPAIRS_MYSTICAL_ARMOR
     );
 
     // MYSTICAL TOOLS
@@ -127,8 +133,8 @@ public class ModItems {
 
     public static final Item MYSTICAL_SHOVEL = register(
             "mystical_shovel",
-            properties -> new MysticalShovelItem(MYSTICAL_TOOL_MATERIAL, 4.5f, -3.0f, properties),
-            new Item.Properties()
+            Item::new,
+            new Item.Properties().shovel(MYSTICAL_TOOL_MATERIAL, 4.5f, -3.0f)
                     .rarity(Rarity.EPIC)
     );
 
@@ -139,6 +145,21 @@ public class ModItems {
             new Item.Properties()
                     .durability(1024)
                     .rarity(Rarity.EPIC)
+                    .repairable(ItemTags.WOODEN_TOOL_MATERIALS)
+                    .equippableUnswappable(EquipmentSlot.OFFHAND)
+                    .delayedComponent(
+                            DataComponents.BLOCKS_ATTACKS,
+                            provider -> new BlocksAttacks(
+                                    0.0F,
+                                    1.0F,
+                                    List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
+                                    new BlocksAttacks.ItemDamageFunction(0.0F, TargeShieldItem.NORMAL_BLOCK_DURABILITY_COST, 0.0F),
+                                    Optional.of(provider.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
+                                    Optional.empty(),
+                                    Optional.of(SoundEvents.SHIELD_BREAK)
+                            )
+                    )
+                    .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)
     );
 
     // ARMOR
@@ -180,8 +201,8 @@ public class ModItems {
 
     public static final Item HORNED_HELMET = registerHornedHelmet(
             new Item.Properties()
-                    .durability(3196)
                     .humanoidArmor(ModArmorMaterials.MYSTICAL, ArmorType.HELMET)
+                    .durability(3196)
                     .rarity(Rarity.EPIC)
     );
 

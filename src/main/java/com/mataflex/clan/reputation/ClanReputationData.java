@@ -153,7 +153,9 @@ public class ClanReputationData extends SavedData {
 
     public ReputationChangeResult addReputation(UUID playerId, VikingClan clan, int delta) {
         int current = this.getReputation(playerId, clan);
-        return this.setReputation(playerId, clan, current + delta);
+        long sum = (long) current + (long) delta;
+        int clamped = (int) Math.clamp(sum, (long) MIN_REPUTATION, (long) MAX_REPUTATION);
+        return this.setReputation(playerId, clan, clamped);
     }
 
     /**
