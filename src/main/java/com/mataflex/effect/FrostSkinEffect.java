@@ -44,7 +44,7 @@ public class FrostSkinEffect extends MobEffect {
         if (source.getDirectEntity() instanceof LivingEntity attacker
                 && attacker != entity
                 && attacker.isAlive()) {
-            attacker.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, RETALIATION_SLOWNESS_TICKS, 0), entity);
+            attacker.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, RETALIATION_SLOWNESS_TICKS, amplifier), entity);
         }
     }
 }

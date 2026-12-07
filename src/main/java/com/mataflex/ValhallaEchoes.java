@@ -9,6 +9,7 @@ import com.mataflex.entity.DraugrEntity;
 import com.mataflex.entity.MysticalVikingEntity;
 import com.mataflex.item.ModItems;
 import com.mataflex.item.custom.HornedHelmetItem;
+import com.mataflex.potion.ModPotions;
 import com.mataflex.sound.CustomSounds;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -70,6 +71,7 @@ public class ValhallaEchoes implements ModInitializer {
 		LOGGER.info("Welcome to Valhalla Echoes! Initializing mod...");
 		ClanComponents.initialize();
 		ModEffects.initialize();
+		ModPotions.initialize();
 		ModItems.initialize();
 		ModCreativeTabs.register();
 		ClanVillageManager.initialize();

@@ -1,6 +1,7 @@
 package com.mataflex; // Tu paquete aquí
 
 import com.mataflex.item.ModItems;
+import com.mataflex.potion.ModPotions;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,6 +11,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 
 public class ModCreativeTabs {
 
@@ -27,14 +30,15 @@ public class ModCreativeTabs {
                         .icon(() -> new ItemStack(ModItems.MYSTICAL_SWORD))
                         .displayItems((itemDisplayParameters, output) -> {
                             output.accept(ModItems.SUSPICIOUS_SUBSTANCE);
+                            output.accept(ModItems.DRAUGR_ASH);
                             output.accept(ModItems.MYSTICAL_ESSENCE);
                             output.accept(ModItems.MYSTICAL_INGOT);
                             output.accept(ModItems.OBSIDIAN_ROD);
+                            output.accept(ModItems.RUNIC_GEM);
                             output.accept(ModItems.MYSTICAL_SWORD);
                             output.accept(ModItems.MYSTICAL_AXE);
                             output.accept(ModItems.MYSTICAL_PICKAXE);
                             output.accept(ModItems.MYSTICAL_SHOVEL);
-                            output.accept(ModItems.RUNIC_GEM);
                             output.accept(ModItems.TARGE_SHIELD);
                             output.accept(ModItems.MYSTICAL_HELMET);
                             output.accept(ModItems.MYSTICAL_CHESTPLATE);
@@ -45,6 +49,22 @@ public class ModCreativeTabs {
                             output.accept(ModItems.RAVEN_BANNER_PATTERN);
                             output.accept(ModItems.BEAR_BANNER_PATTERN);
                             output.accept(ModItems.SERPENT_BANNER_PATTERN);
+                            output.accept(ModItems.NORDIC_JERKY);
+                            output.accept(ModItems.VIKING_FLATBREAD);
+                            output.accept(ModItems.BERRY_GLAZED_SALMON);
+                            output.accept(ModItems.VALHALLA_STEW);
+                            output.accept(ModItems.HONEY_BERRY_TART);
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.BERSERKER_FURY));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.LONG_BERSERKER_FURY));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.STRONG_BERSERKER_FURY));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.RUNIC_WARD));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.LONG_RUNIC_WARD));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.STRONG_RUNIC_WARD));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.FROST_BLOOD));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.LONG_FROST_BLOOD));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.STRONG_FROST_BLOOD));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.HUNTERS_ELIXIR));
+                            output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.LONG_HUNTERS_ELIXIR));
                             output.accept(ModItems.VIKING_SPAWN_EGG);
                             output.accept(ModItems.DRAUGR_SPAWN_EGG);
                         })

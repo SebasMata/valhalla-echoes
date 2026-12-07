@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "potions": "minecraft:awkward"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "valhalla-echoes:berserker_fury"
+      }
+    },
+    "id": "minecraft:potion"
+  },
+  "reagent": {
+    "item": "valhalla-echoes:suspicious_substance"
+  }
+}
