@@ -1,5 +1,6 @@
 package com.mataflex; // Tu paquete aquí
 
+import com.mataflex.block.ModBlocks;
 import com.mataflex.item.ModItems;
 import com.mataflex.potion.ModPotions;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -54,6 +55,18 @@ public class ModCreativeTabs {
                             output.accept(ModItems.BERRY_GLAZED_SALMON);
                             output.accept(ModItems.VALHALLA_STEW);
                             output.accept(ModItems.HONEY_BERRY_TART);
+                            output.accept(ModItems.WOODEN_TANKARD);
+                            output.accept(ModBlocks.VIKING_BARREL_ITEM);
+                            output.accept(ModItems.CLASSIC_MEAD);
+                            output.accept(ModItems.BEAR_MEAD);
+                            output.accept(ModItems.WOLF_MEAD);
+                            output.accept(ModItems.RAVEN_MEAD);
+                            output.accept(ModItems.SERPENT_MEAD);
+                            output.accept(ModItems.CLASSIC_MEAD_TANKARD);
+                            output.accept(ModItems.BEAR_MEAD_TANKARD);
+                            output.accept(ModItems.WOLF_MEAD_TANKARD);
+                            output.accept(ModItems.RAVEN_MEAD_TANKARD);
+                            output.accept(ModItems.SERPENT_MEAD_TANKARD);
                             output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.BERSERKER_FURY));
                             output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.LONG_BERSERKER_FURY));
                             output.accept(PotionContents.createItemStack(Items.POTION, ModPotions.STRONG_BERSERKER_FURY));

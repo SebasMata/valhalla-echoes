@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#T#",
+    "= =",
+    "#_#"
+  ],
+  "key": {
+    "#": "#minecraft:planks",
+    "T": "minecraft:tripwire_hook",
+    "=": "minecraft:iron_ingot",
+    "_": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "valhalla-echoes:viking_barrel",
+    "count": 1
+  }
+}

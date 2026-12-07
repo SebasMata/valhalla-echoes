@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "valhalla-echoes:block/viking_barrel_top",
+    "bottom": "valhalla-echoes:block/viking_barrel_bottom",
+    "front": "valhalla-echoes:block/viking_barrel_front",
+    "side": "valhalla-echoes:block/viking_barrel_side"
+  }
+}

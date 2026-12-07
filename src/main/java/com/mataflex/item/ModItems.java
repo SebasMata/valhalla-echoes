@@ -4,6 +4,8 @@ import com.mataflex.ValhallaEchoes;
 import com.mataflex.clan.VikingClan;
 import com.mataflex.effect.ModEffects;
 import com.mataflex.item.custom.HornedHelmetItem;
+import com.mataflex.item.custom.MeadItem;
+import com.mataflex.item.custom.MeadType;
 import com.mataflex.item.custom.TargeShieldItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -149,6 +151,34 @@ public class ModItems {
             Item::new,
             new Item.Properties().food(HONEY_BERRY_TART_FOOD, HONEY_BERRY_TART_CONSUMABLE)
     );
+
+    // WOODEN TANKARD & MEADS
+    public static final Item WOODEN_TANKARD = register(
+            "wooden_tankard",
+            Item::new,
+            new Item.Properties().stacksTo(16)
+    );
+
+    private static MeadItem registerMead(String name, MeadType type, boolean tankard) {
+        Item remainder = tankard ? WOODEN_TANKARD : Items.GLASS_BOTTLE;
+        return register(
+                name,
+                properties -> new MeadItem(properties, type, tankard),
+                MeadItem.createProperties(type, tankard, remainder)
+        );
+    }
+
+    public static final MeadItem CLASSIC_MEAD = registerMead("classic_mead", MeadType.CLASSIC, false);
+    public static final MeadItem BEAR_MEAD = registerMead("bear_mead", MeadType.BEAR, false);
+    public static final MeadItem WOLF_MEAD = registerMead("wolf_mead", MeadType.WOLF, false);
+    public static final MeadItem RAVEN_MEAD = registerMead("raven_mead", MeadType.RAVEN, false);
+    public static final MeadItem SERPENT_MEAD = registerMead("serpent_mead", MeadType.SERPENT, false);
+
+    public static final MeadItem CLASSIC_MEAD_TANKARD = registerMead("classic_mead_tankard", MeadType.CLASSIC, true);
+    public static final MeadItem BEAR_MEAD_TANKARD = registerMead("bear_mead_tankard", MeadType.BEAR, true);
+    public static final MeadItem WOLF_MEAD_TANKARD = registerMead("wolf_mead_tankard", MeadType.WOLF, true);
+    public static final MeadItem RAVEN_MEAD_TANKARD = registerMead("raven_mead_tankard", MeadType.RAVEN, true);
+    public static final MeadItem SERPENT_MEAD_TANKARD = registerMead("serpent_mead_tankard", MeadType.SERPENT, true);
 
     // CLAN BANNER PATTERNS
     public static final Item WOLF_BANNER_PATTERN = registerBannerPattern("wolf_banner_pattern", VikingClan.WOLF.getPatternItemTag());
@@ -299,6 +329,7 @@ public class ModItems {
                     itemGroup.accept(ModItems.DRAUGR_ASH);
                     itemGroup.accept(ModItems.MYSTICAL_INGOT);
                     itemGroup.accept(ModItems.OBSIDIAN_ROD);
+                    itemGroup.accept(ModItems.WOODEN_TANKARD);
                     itemGroup.accept(ModItems.WOLF_BANNER_PATTERN);
                     itemGroup.accept(ModItems.RAVEN_BANNER_PATTERN);
                     itemGroup.accept(ModItems.BEAR_BANNER_PATTERN);
@@ -312,6 +343,16 @@ public class ModItems {
                     itemGroup.accept(ModItems.BERRY_GLAZED_SALMON);
                     itemGroup.accept(ModItems.VALHALLA_STEW);
                     itemGroup.accept(ModItems.HONEY_BERRY_TART);
+                    itemGroup.accept(ModItems.CLASSIC_MEAD);
+                    itemGroup.accept(ModItems.BEAR_MEAD);
+                    itemGroup.accept(ModItems.WOLF_MEAD);
+                    itemGroup.accept(ModItems.RAVEN_MEAD);
+                    itemGroup.accept(ModItems.SERPENT_MEAD);
+                    itemGroup.accept(ModItems.CLASSIC_MEAD_TANKARD);
+                    itemGroup.accept(ModItems.BEAR_MEAD_TANKARD);
+                    itemGroup.accept(ModItems.WOLF_MEAD_TANKARD);
+                    itemGroup.accept(ModItems.RAVEN_MEAD_TANKARD);
+                    itemGroup.accept(ModItems.SERPENT_MEAD_TANKARD);
                 });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
                 .register(itemGroup -> {

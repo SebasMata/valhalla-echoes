@@ -1,5 +1,6 @@
 package com.mataflex;
 
+import com.mataflex.block.ModBlocks;
 import com.mataflex.clan.ClanComponents;
 import com.mataflex.clan.ClanEvents;
 import com.mataflex.clan.ClanVillageManager;
@@ -73,6 +74,7 @@ public class ValhallaEchoes implements ModInitializer {
 		ModEffects.initialize();
 		ModPotions.initialize();
 		ModItems.initialize();
+		ModBlocks.initialize();
 		ModCreativeTabs.register();
 		ClanVillageManager.initialize();
 		ClanEvents.register();

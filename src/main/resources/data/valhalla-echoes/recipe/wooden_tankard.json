@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "# #",
+    " #N"
+  ],
+  "key": {
+    "#": "#minecraft:planks",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "valhalla-echoes:wooden_tankard",
+    "count": 2
+  }
+}

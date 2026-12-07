@@ -6,6 +6,8 @@ import com.mataflex.effect.RunicWardEffect;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -18,6 +20,17 @@ public abstract class ModEffectsLivingEntityMixin {
 
     @Unique
     private float valhalla$absorptionBeforeHurt;
+
+    @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)
+    private void valhalla$preventPoisonWithSerpentVenom(
+            MobEffectInstance effectInstance,
+            CallbackInfoReturnable<Boolean> cir
+    ) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (effectInstance.is(MobEffects.POISON) && self.hasEffect(ModEffects.SERPENT_VENOM)) {
+            cir.setReturnValue(false);
+        }
+    }
 
     @Inject(method = "canFreeze", at = @At("HEAD"), cancellable = true)
     private void valhalla$preventFreezingWithEffects(CallbackInfoReturnable<Boolean> cir) {

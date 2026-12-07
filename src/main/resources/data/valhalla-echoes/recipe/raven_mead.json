@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "valhalla-echoes:classic_mead",
+    "minecraft:golden_carrot",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "valhalla-echoes:raven_mead",
+    "count": 1
+  }
+}
