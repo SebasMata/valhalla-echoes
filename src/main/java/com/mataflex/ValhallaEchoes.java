@@ -4,6 +4,7 @@ import com.mataflex.clan.ClanComponents;
 import com.mataflex.clan.ClanEvents;
 import com.mataflex.clan.ClanVillageManager;
 import com.mataflex.command.ClanCommand;
+import com.mataflex.effect.ModEffects;
 import com.mataflex.entity.DraugrEntity;
 import com.mataflex.entity.MysticalVikingEntity;
 import com.mataflex.item.ModItems;
@@ -68,6 +69,7 @@ public class ValhallaEchoes implements ModInitializer {
 
 		LOGGER.info("Welcome to Valhalla Echoes! Initializing mod...");
 		ClanComponents.initialize();
+		ModEffects.initialize();
 		ModItems.initialize();
 		ModCreativeTabs.register();
 		ClanVillageManager.initialize();

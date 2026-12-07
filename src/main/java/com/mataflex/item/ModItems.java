@@ -81,6 +81,8 @@ public class ModItems {
 
     public static final Item RUNIC_GEM = register("runic_gem", Item::new, new Item.Properties().rarity(Rarity.EPIC));
 
+    public static final Item DRAUGR_ASH = register("draugr_ash", Item::new, new Item.Properties());
+
     // CLAN BANNER PATTERNS
     public static final Item WOLF_BANNER_PATTERN = registerBannerPattern("wolf_banner_pattern", VikingClan.WOLF.getPatternItemTag());
     public static final Item RAVEN_BANNER_PATTERN = registerBannerPattern("raven_banner_pattern", VikingClan.RAVEN.getPatternItemTag());
@@ -227,6 +229,7 @@ public class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
                 .register((itemGroup) -> {
                     itemGroup.accept(ModItems.SUSPICIOUS_SUBSTANCE);
+                    itemGroup.accept(ModItems.DRAUGR_ASH);
                     itemGroup.accept(ModItems.MYSTICAL_INGOT);
                     itemGroup.accept(ModItems.OBSIDIAN_ROD);
                     itemGroup.accept(ModItems.WOLF_BANNER_PATTERN);

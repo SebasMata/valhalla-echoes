@@ -3,6 +3,8 @@
 	"package": "com.mataflex.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"ModEffectsLivingEntityMixin",
+		"ModEffectsPlayerMixin",
 		"PiglinAiMixin",
 		"TargeShieldMixin"
 	],
