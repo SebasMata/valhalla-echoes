@@ -15,6 +15,32 @@
 
     const EXCLUDED_JAR_PATTERN = /(?:-(?:sources|javadoc|dev|api))\.jar$/i;
 
+    const STATIC_FALLBACK_RELEASES = [
+        {
+            id: '0.7.1',
+            source: 'github',
+            version: '0.7.1',
+            name: 'Valhalla Echoes 0.7.1',
+            channel: 'RELEASE',
+            mcVersions: ['26.3'],
+            mcDisplay: '26.3',
+            loader: 'Fabric 0.20.1+',
+            java: 'Java 25+',
+            javaShort: '25+',
+            dateIso: '2026-12-06T00:00:00Z',
+            dateFormatted: 'Dec 6, 2026',
+            fileName: 'valhalla-echoes-0.7.1.jar',
+            fileSize: 0,
+            fileSizeFormatted: '',
+            downloadUrl: 'https://github.com/sebasmata/valhalla-echoes/releases/download/v0.7.1/valhalla-echoes-0.7.1.jar',
+            modrinthUrl: 'https://modrinth.com/mod/valhalla-echoes/versions',
+            pageUrl: 'https://github.com/sebasmata/valhalla-echoes/releases/tag/v0.7.1',
+            downloads: 0,
+            notes: 'Systems & Items update adding 5 custom status effects, Draugr Ash, 4 Nordic brewable potions, 5 Nordic foods, 5 meads in bottles and stackable Wooden Tankards, the Viking Barrel block, clan mead offerings, and full 11-language localization.',
+            summary: 'Systems & Items update adding Nordic foods, 4 brewable potions, 5 custom effects, 5 clan meads, Wooden Tankards, and the Viking Barrel.'
+        }
+    ];
+
     function getQueryFlags() {
         try {
             const params = new URLSearchParams(window.location.search);
@@ -502,7 +528,7 @@
     }
 
     function readStaticOptionsFromSelect(selectEl) {
-        return Array.from(selectEl.options).map((opt, idx) => {
+        const domReleases = Array.from(selectEl.options).map((opt, idx) => {
             const version = stripLeadingV(opt.value);
             const mc = opt.getAttribute('data-mc') || '26.3';
             const loader = opt.getAttribute('data-loader') || 'Fabric 0.20.1+';
@@ -540,6 +566,10 @@
                 isLatest: idx === 0
             };
         });
+
+        const existingVersions = new Set(domReleases.map(r => r.version));
+        const missingFallbacks = STATIC_FALLBACK_RELEASES.filter(r => !existingVersions.has(r.version));
+        return [...missingFallbacks, ...domReleases];
     }
 
     function bindDownloadPage(bundle) {

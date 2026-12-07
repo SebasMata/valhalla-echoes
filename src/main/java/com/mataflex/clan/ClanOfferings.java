@@ -41,22 +41,30 @@ public final class ClanOfferings {
         // 1. Ofrendas predilectas de cada clan (identidad cultural)
         int preferredBonus = switch (clan) {
             case WOLF -> {
+                if (item == ModItems.WOLF_MEAD) yield 12;
+                if (item == ModItems.WOLF_MEAD_TANKARD) yield 9;
                 if (item == Items.COOKED_MUTTON || item == Items.COOKED_BEEF) yield 6;
                 if (item == Items.BONE) yield 3;
                 yield 0;
             }
             case RAVEN -> {
+                if (item == ModItems.RAVEN_MEAD) yield 12;
+                if (item == ModItems.RAVEN_MEAD_TANKARD) yield 9;
                 if (item == Items.ENDER_PEARL) yield 8;
                 if (item == Items.AMETHYST_SHARD) yield 6;
                 if (item == Items.FEATHER) yield 3;
                 yield 0;
             }
             case BEAR -> {
+                if (item == ModItems.BEAR_MEAD) yield 12;
+                if (item == ModItems.BEAR_MEAD_TANKARD) yield 9;
                 if (item == Items.HONEY_BOTTLE || item == Items.COOKED_SALMON) yield 6;
                 if (item == Items.SWEET_BERRIES) yield 3;
                 yield 0;
             }
             case SERPENT -> {
+                if (item == ModItems.SERPENT_MEAD) yield 12;
+                if (item == ModItems.SERPENT_MEAD_TANKARD) yield 9;
                 if (item == Items.NAUTILUS_SHELL) yield 8;
                 if (item == Items.PRISMARINE_SHARD || item == Items.EMERALD) yield 6;
                 yield 0;
@@ -75,6 +83,15 @@ public final class ClanOfferings {
         }
         if (item == ModItems.MYSTICAL_ESSENCE) {
             return OptionalInt.of(10);
+        }
+        if (item == ModItems.VALHALLA_STEW) {
+            return OptionalInt.of(8);
+        }
+        if (item == ModItems.CLASSIC_MEAD) {
+            return OptionalInt.of(7);
+        }
+        if (item == ModItems.CLASSIC_MEAD_TANKARD) {
+            return OptionalInt.of(5);
         }
         if (item == Items.GOLD_INGOT || item == Items.EMERALD) {
             return OptionalInt.of(4);
