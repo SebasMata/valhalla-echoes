@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:cooked_salmon",
+    "minecraft:sweet_berries",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "valhalla-echoes:berry_glazed_salmon",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat",
+    "#minecraft:eggs",
+    "minecraft:sweet_berries",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "valhalla-echoes:honey_berry_tart",
+    "count": 1
+  }
+}

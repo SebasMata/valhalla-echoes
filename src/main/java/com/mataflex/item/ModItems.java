@@ -2,6 +2,7 @@ package com.mataflex.item;
 
 import com.mataflex.ValhallaEchoes;
 import com.mataflex.clan.VikingClan;
+import com.mataflex.effect.ModEffects;
 import com.mataflex.item.custom.HornedHelmetItem;
 import com.mataflex.item.custom.TargeShieldItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -82,6 +83,72 @@ public class ModItems {
     public static final Item RUNIC_GEM = register("runic_gem", Item::new, new Item.Properties().rarity(Rarity.EPIC));
 
     public static final Item DRAUGR_ASH = register("draugr_ash", Item::new, new Item.Properties());
+
+    // NORDIC FOODS
+    public static final FoodProperties NORDIC_JERKY_FOOD = new FoodProperties.Builder()
+            .nutrition(5)
+            .saturationModifier(0.7F)
+            .build();
+    public static final Consumable NORDIC_JERKY_CONSUMABLE = Consumables.defaultFood()
+            .consumeSeconds(0.8F)
+            .build();
+    public static final Item NORDIC_JERKY = register(
+            "nordic_jerky",
+            Item::new,
+            new Item.Properties().food(NORDIC_JERKY_FOOD, NORDIC_JERKY_CONSUMABLE)
+    );
+
+    public static final FoodProperties VIKING_FLATBREAD_FOOD = new FoodProperties.Builder()
+            .nutrition(6)
+            .saturationModifier(0.85F)
+            .build();
+    public static final Item VIKING_FLATBREAD = register(
+            "viking_flatbread",
+            Item::new,
+            new Item.Properties().food(VIKING_FLATBREAD_FOOD)
+    );
+
+    public static final FoodProperties BERRY_GLAZED_SALMON_FOOD = new FoodProperties.Builder()
+            .nutrition(8)
+            .saturationModifier(0.9F)
+            .build();
+    public static final Consumable BERRY_GLAZED_SALMON_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 4 * 20, 0), 1.0F))
+            .build();
+    public static final Item BERRY_GLAZED_SALMON = register(
+            "berry_glazed_salmon",
+            Item::new,
+            new Item.Properties().food(BERRY_GLAZED_SALMON_FOOD, BERRY_GLAZED_SALMON_CONSUMABLE)
+    );
+
+    public static final FoodProperties VALHALLA_STEW_FOOD = new FoodProperties.Builder()
+            .nutrition(12)
+            .saturationModifier(1.2F)
+            .build();
+    public static final Consumable VALHALLA_STEW_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.NORTHERN_WARMTH, 120 * 20, 0), 1.0F))
+            .build();
+    public static final Item VALHALLA_STEW = register(
+            "valhalla_stew",
+            Item::new,
+            new Item.Properties()
+                    .stacksTo(1)
+                    .usingConvertsTo(Items.BOWL)
+                    .food(VALHALLA_STEW_FOOD, VALHALLA_STEW_CONSUMABLE)
+    );
+
+    public static final FoodProperties HONEY_BERRY_TART_FOOD = new FoodProperties.Builder()
+            .nutrition(7)
+            .saturationModifier(0.6F)
+            .build();
+    public static final Consumable HONEY_BERRY_TART_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 10 * 20, 0), 1.0F))
+            .build();
+    public static final Item HONEY_BERRY_TART = register(
+            "honey_berry_tart",
+            Item::new,
+            new Item.Properties().food(HONEY_BERRY_TART_FOOD, HONEY_BERRY_TART_CONSUMABLE)
+    );
 
     // CLAN BANNER PATTERNS
     public static final Item WOLF_BANNER_PATTERN = registerBannerPattern("wolf_banner_pattern", VikingClan.WOLF.getPatternItemTag());
@@ -238,7 +305,14 @@ public class ModItems {
                     itemGroup.accept(ModItems.SERPENT_BANNER_PATTERN);
                 });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
-                .register((itemGroup) -> itemGroup.accept(ModItems.MYSTICAL_ESSENCE));
+                .register((itemGroup) -> {
+                    itemGroup.accept(ModItems.MYSTICAL_ESSENCE);
+                    itemGroup.accept(ModItems.NORDIC_JERKY);
+                    itemGroup.accept(ModItems.VIKING_FLATBREAD);
+                    itemGroup.accept(ModItems.BERRY_GLAZED_SALMON);
+                    itemGroup.accept(ModItems.VALHALLA_STEW);
+                    itemGroup.accept(ModItems.HONEY_BERRY_TART);
+                });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
                 .register(itemGroup -> {
                     itemGroup.accept(ModItems.VIKING_SPAWN_EGG);

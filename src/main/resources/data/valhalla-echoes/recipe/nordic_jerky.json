@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      "minecraft:cooked_beef",
+      "minecraft:cooked_mutton"
+    ],
+    "minecraft:dried_kelp",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "valhalla-echoes:nordic_jerky",
+    "count": 1
+  }
+}
