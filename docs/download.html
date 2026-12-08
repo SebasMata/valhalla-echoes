@@ -8,28 +8,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/download.css?v=20261206">
+    <link rel="stylesheet" href="styles/common.css?v=20261208">
+    <link rel="stylesheet" href="styles/download.css?v=20261208-3">
 </head>
 <body>
 
-<!-- FIXED TOP NAVIGATION -->
-<nav class="top-nav">
+<!-- MAIN NAVIGATION -->
+<nav class="top-nav" aria-label="Main navigation">
     <div class="nav-inner">
         <a href="index.html" class="nav-brand">
             <img src="resources/logo_medium.png" alt="Valhalla Echoes" class="nav-logo">
         </a>
         <div class="nav-links">
-            <a href="index.html#about" class="nav-link">About</a>
-            <a href="index.html#features" class="nav-link">Features</a>
-            <a href="index.html#clans" class="nav-link">Clans</a>
-            <a href="index.html#artifacts" class="nav-link">Artifacts</a>
-            <a href="index.html#roadmap" class="nav-link">Roadmap</a>
-            <a href="index.html#installation" class="nav-link">Installation</a>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="wiki.html" class="nav-link">Wiki</a>
+            <a href="roadmap.html" class="nav-link">Roadmap</a>
+            <a href="download.html" class="nav-link" aria-current="page">Downloads</a>
         </div>
-        <div class="nav-actions">
-            <a href="index.html" class="nav-btn nav-btn-iron">&larr; Home</a>
-            <a href="https://modrinth.com/mod/valhalla-echoes" class="nav-btn nav-btn-modrinth" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
-        </div>
+        <a href="https://modrinth.com/mod/valhalla-echoes" class="nav-btn nav-btn-modrinth" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
     </div>
 </nav>
 
@@ -69,7 +65,7 @@
 <main class="main-wrapper">
 
     <!-- DOWNLOAD CONSOLE -->
-    <section class="console-section">
+    <section id="release-selector" class="console-section">
         <div class="section-heading">
             <div class="eyebrow">ARTIFACT RETRIEVAL // DIRECT .JAR</div>
             <h1>Download The Mod</h1>
@@ -143,6 +139,71 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- RUNIC HORIZONTAL DIVIDER -->
+    <div class="runic-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-glyph">&#5792; &bull; &#5817; &bull; &#5846;</span>
+        <span class="divider-line"></span>
+    </div>
+
+    <!-- TERMINAL / LAUNCHER INSTALLATION GUIDE -->
+    <section id="installation" class="install-section" aria-labelledby="install-title">
+        <div class="section-heading">
+            <h2 id="install-title">Installation Guide</h2>
+            <p>Install the latest Valhalla Echoes release for Minecraft Java Edition <strong data-release-mc>26.3</strong> in four steps.</p>
+        </div>
+
+        <div class="launcher-panel">
+            <div class="launcher-topbar">
+                <span class="topbar-title">FABRIC DEPLOYMENT // MINECRAFT <span data-release-mc>26.3</span> (<span data-release-java>JAVA 25+</span>)</span>
+            </div>
+
+            <ol class="launcher-steps" role="list">
+                <li class="step-row">
+                    <div class="step-num" aria-hidden="true">01</div>
+                    <div class="step-body">
+                        <h3 class="step-title">Install Fabric Loader</h3>
+                        <p>Download and run the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric Installer</a> (<strong data-release-loader>Fabric 0.20.1+</strong>) for <strong>Minecraft <span data-release-mc>26.3</span></strong> (requires <strong data-release-java>Java 25+</strong>).</p>
+                    </div>
+                </li>
+
+                <li class="step-row">
+                    <div class="step-num" aria-hidden="true">02</div>
+                    <div class="step-body">
+                        <h3 class="step-title">Add Required Dependency</h3>
+                        <p>Download <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric API (&gt;=0.166.2+26.3)</a> and place it inside your mods directory:</p>
+                        <div class="cmd-box">
+                            <code>.minecraft/mods</code>
+                            <button type="button" class="copy-btn" data-copy=".minecraft/mods">COPY PATH</button>
+                        </div>
+                        <p class="copy-feedback" role="status"></p>
+                    </div>
+                </li>
+
+                <li class="step-row">
+                    <div class="step-num" aria-hidden="true">03</div>
+                    <div class="step-body">
+                        <h3 class="step-title">Download Valhalla Echoes</h3>
+                        <p>Select <a href="#release-selector" class="dep-badge dep-crimson">Valhalla Echoes <span data-release-version>0.6.3-beta</span></a> above and download the <code>.jar</code>.</p>
+                        <div class="cmd-box">
+                            <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code>
+                            <button type="button" class="copy-btn" data-copy="valhalla-echoes-v0.6.3-beta.jar" data-release-copy-filename>COPY FILENAME</button>
+                        </div>
+                        <p class="copy-feedback" role="status"></p>
+                    </div>
+                </li>
+
+                <li class="step-row">
+                    <div class="step-num" aria-hidden="true">04</div>
+                    <div class="step-body">
+                        <h3 class="step-title">Deploy to Mods Folder &amp; Launch</h3>
+                        <p>Move <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code> into <code>.minecraft/mods</code>, select the <strong>fabric-loader-<span data-release-mc>26.3</span></strong> profile in your launcher, and start the game.</p>
+                    </div>
+                </li>
+            </ol>
         </div>
     </section>
 
@@ -442,10 +503,9 @@
             <h4>Navigation</h4>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="download.html">Download Releases</a></li>
-                <li><a href="index.html#features">Key Features</a></li>
-                <li><a href="index.html#clans">Viking Clans</a></li>
-                <li><a href="index.html#installation">Installation Guide</a></li>
+                <li><a href="wiki.html">Wiki</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="download.html" aria-current="page">Downloads</a></li>
             </ul>
         </div>
 
@@ -467,5 +527,6 @@
 </footer>
 
 <script src="scripts/releases.js" defer></script>
+<script src="scripts/installation.js" defer></script>
 </body>
 </html>

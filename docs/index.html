@@ -8,28 +8,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/index.css?v=20261206">
+    <link rel="stylesheet" href="styles/common.css?v=20261208">
+    <link rel="stylesheet" href="styles/index.css?v=20261208-2">
 </head>
 
 <body>
-<!-- FIXED TOP NAVIGATION -->
-<nav class="top-nav">
+<!-- MAIN NAVIGATION -->
+<nav class="top-nav" aria-label="Main navigation">
     <div class="nav-inner">
         <a href="index.html" class="nav-brand">
             <img src="resources/logo_medium.png" alt="Valhalla Echoes" class="nav-logo">
         </a>
         <div class="nav-links">
-            <a href="#about" class="nav-link">About</a>
-            <a href="#features" class="nav-link">Features</a>
-            <a href="#clans" class="nav-link">Clans</a>
-            <a href="#artifacts" class="nav-link">Artifacts</a>
-            <a href="#roadmap" class="nav-link">Roadmap</a>
-            <a href="#installation" class="nav-link">Installation</a>
+            <a href="index.html" class="nav-link" aria-current="page">Home</a>
+            <a href="wiki.html" class="nav-link">Wiki</a>
+            <a href="roadmap.html" class="nav-link">Roadmap</a>
+            <a href="download.html" class="nav-link">Downloads</a>
         </div>
-        <div class="nav-actions">
-            <a href="download.html" class="nav-btn nav-btn-iron">Downloads</a>
-            <a href="https://modrinth.com/mod/valhalla-echoes" class="nav-btn nav-btn-modrinth" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
-        </div>
+        <a href="https://modrinth.com/mod/valhalla-echoes" class="nav-btn nav-btn-modrinth" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
     </div>
 </nav>
 
@@ -89,25 +85,8 @@
     <section id="about" class="editorial-section">
         <div class="editorial-grid">
             <div class="editorial-copy">
-                <div class="eyebrow">CHRONICLES OF THE NORTH // 26.3 PORT</div>
                 <h1 class="editorial-title">About The Mod</h1>
-                <p class="lead-paragraph">Welcome to <strong>Valhalla Echoes</strong>. This mod brings ancient Norse mythology directly into your Minecraft <strong data-release-mc>26.3</strong> world. Explore snowbound settlements ruled by four rival Viking clans, build world-persistent reputation through offerings and Draugr hunts, and forge legendary runic weaponry and armor.</p>
-                <p>Built natively for the unobfuscated Minecraft 26.3 architecture on Fabric, Valhalla Echoes expands surface exploration and melee combat with populated clan villages, reputation-driven Viking AI, 3D clan Targe Shields with timed parrying, and high-tier equipment progression.</p>
-
-                <div class="spec-ledger">
-                    <div class="spec-item">
-                        <span class="spec-k">LATEST RELEASE</span>
-                        <span class="spec-v" data-release-version>0.6.3-beta</span>
-                    </div>
-                    <div class="spec-item">
-                        <span class="spec-k">TARGET VERSION</span>
-                        <span class="spec-v">Minecraft <span data-release-mc>26.3</span></span>
-                    </div>
-                    <div class="spec-item">
-                        <span class="spec-k">RUNTIME</span>
-                        <span class="spec-v"><span data-release-java>Java 25+</span> / Fabric</span>
-                    </div>
-                </div>
+                <p class="lead-paragraph">Valhalla Echoes brings Norse mythology to Minecraft. Explore snowbound Viking settlements, earn the trust of rival clans, and forge runic gear to face the Draugr.</p>
             </div>
 
             <div class="editorial-Showcase">
@@ -117,10 +96,6 @@
                     <div class="frame-corner bl"></div>
                     <div class="frame-corner br"></div>
                     <img src="resources/village_viking_sunset.png" alt="Mystical Viking overlooking a snowy Norse village" class="showcase-img">
-                    <figcaption class="frame-caption">
-                        <span>FIG. 01 &mdash; NORTHERN WATCH AT DUSK</span>
-                        <span class="mono-tag">STRUCTURE: valhalla-echoes:viking_village</span>
-                    </figcaption>
                 </figure>
             </div>
         </div>
@@ -143,7 +118,7 @@
 
             <div class="slideshow-controls" aria-label="Feature Slideshow Controls">
                 <button type="button" class="slide-nav-btn" id="feature-prev" aria-label="Previous Feature">&larr; PREV</button>
-                <span class="slide-counter" id="feature-counter">01 / 04</span>
+                <span class="slide-counter" id="feature-counter">01 / 05</span>
                 <button type="button" class="slide-nav-btn" id="feature-next" aria-label="Next Feature">NEXT &rarr;</button>
             </div>
         </div>
@@ -165,6 +140,10 @@
             <button type="button" class="feature-tab" role="tab" aria-selected="false" data-slide="3">
                 <span class="tab-num">04</span>
                 <span class="tab-label">Combat &amp; Parrying</span>
+            </button>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-slide="4">
+                <span class="tab-num">05</span>
+                <span class="tab-label">Food, Mead &amp; Alchemy</span>
             </button>
         </div>
 
@@ -329,6 +308,35 @@
                         </div>
                     </div>
                 </article>
+
+                <!-- Slide 5: Food, Mead & Alchemy -->
+                <article class="feature-row feature-slide" data-slide-index="4">
+                    <div class="feature-media">
+                        <div class="armory-board">
+                            <div class="armory-slot">
+                                <img src="resources/valhalla_stew.png" alt="" class="pixel-sprite">
+                                <span>Valhalla Stew</span>
+                            </div>
+                            <div class="armory-slot">
+                                <img src="resources/classic_mead_tankard.png" alt="" class="pixel-sprite">
+                                <span>Classic Mead</span>
+                            </div>
+                            <div class="armory-slot">
+                                <img src="resources/draugr_ash.png" alt="" class="pixel-sprite">
+                                <span>Draugr Ash</span>
+                            </div>
+                            <div class="armory-slot">
+                                <img src="resources/viking_barrel_front.png" alt="" class="pixel-sprite">
+                                <span>Viking Barrel</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-text">
+                        <span class="feature-index">NEW IN V0.7.1</span>
+                        <h3>Food, Mead &amp; Alchemy</h3>
+                        <p>Prepare Nordic foods like berry-glazed salmon and Valhalla Stew, then fill a wooden tankard with Classic or clan mead from a Viking Barrel. Use Draugr Ash in a brewing stand to make potions like Berserker Fury and Runic Ward.</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -340,383 +348,69 @@
         <span class="divider-line"></span>
     </div>
 
-    <!-- VIKING CLAN SYSTEM SECTION -->
+    <!-- VIKING CLAN SELECTOR -->
     <section id="clans" class="clans-section">
-        <div class="clans-header-row">
-            <div class="section-heading">
-                <div class="eyebrow">FACTION ALLEGIANCE &amp; REPUTATION // FOUR RIVAL CLANS</div>
-                <h2>The Four Viking Clans</h2>
-            </div>
-            <p class="clans-intro">Every 512&times;512 territory in your world belongs to one of four rival clans. Earn world-persistent reputation by slaying Draugr and delivering clan offerings, unlock Ally blessings, and wield heraldic 3D clan shields.</p>
+        <div class="section-heading">
+            <h2>The Four Viking Clans</h2>
         </div>
 
-        <!-- Interactive 4-Clan Selector Tabs -->
-        <div class="clan-tabs" role="tablist" aria-label="Viking Clans">
-            <button type="button" class="clan-tab clan-wolf is-active" role="tab" aria-selected="true" data-clan="wolf">
-                <img src="resources/wolf_banner_pattern.png" alt="Wolf Clan Crest" class="pixel-sprite-sm">
-                <span class="clan-tab-text">
-                    <strong>Wolf Clan</strong>
-                    <span>Rival: Serpent</span>
-                </span>
+        <div class="clan-tabs" role="group" aria-label="Viking Clans">
+            <button type="button" class="clan-tab clan-wolf is-active" aria-pressed="true" aria-controls="clan-codex-stage" data-clan="wolf">
+                <img src="resources/wolf_banner_pattern.png" alt="" class="pixel-sprite-sm">
+                <strong class="clan-tab-text">Wolf Clan</strong>
             </button>
-            <button type="button" class="clan-tab clan-raven" role="tab" aria-selected="false" data-clan="raven">
-                <img src="resources/raven_banner_pattern.png" alt="Raven Clan Crest" class="pixel-sprite-sm">
-                <span class="clan-tab-text">
-                    <strong>Raven Clan</strong>
-                    <span>Rival: Bear</span>
-                </span>
+            <button type="button" class="clan-tab clan-raven" aria-pressed="false" aria-controls="clan-codex-stage" data-clan="raven">
+                <img src="resources/raven_banner_pattern.png" alt="" class="pixel-sprite-sm">
+                <strong class="clan-tab-text">Raven Clan</strong>
             </button>
-            <button type="button" class="clan-tab clan-bear" role="tab" aria-selected="false" data-clan="bear">
-                <img src="resources/bear_banner_pattern.png" alt="Bear Clan Crest" class="pixel-sprite-sm">
-                <span class="clan-tab-text">
-                    <strong>Bear Clan</strong>
-                    <span>Rival: Raven</span>
-                </span>
+            <button type="button" class="clan-tab clan-bear" aria-pressed="false" aria-controls="clan-codex-stage" data-clan="bear">
+                <img src="resources/bear_banner_pattern.png" alt="" class="pixel-sprite-sm">
+                <strong class="clan-tab-text">Bear Clan</strong>
             </button>
-            <button type="button" class="clan-tab clan-serpent" role="tab" aria-selected="false" data-clan="serpent">
-                <img src="resources/serpent_banner_pattern.png" alt="Serpent Clan Crest" class="pixel-sprite-sm">
-                <span class="clan-tab-text">
-                    <strong>Serpent Clan</strong>
-                    <span>Rival: Wolf</span>
-                </span>
+            <button type="button" class="clan-tab clan-serpent" aria-pressed="false" aria-controls="clan-codex-stage" data-clan="serpent">
+                <img src="resources/serpent_banner_pattern.png" alt="" class="pixel-sprite-sm">
+                <strong class="clan-tab-text">Serpent Clan</strong>
             </button>
         </div>
 
-        <!-- Clan Codex Stage -->
         <div class="clan-codex-stage" id="clan-codex-stage" data-active-clan="wolf">
             <div class="clan-codex-grid">
-                <figure class="forged-frame clan-media-frame">
+                <figure class="forged-frame">
                     <div class="frame-corner tl"></div>
                     <div class="frame-corner tr"></div>
                     <div class="frame-corner bl"></div>
                     <div class="frame-corner br"></div>
-                    <img src="resources/clan_wolf.png" alt="Wolf Clan Showcase" class="feature-img clan-stage-img" id="clan-stage-img">
-                    <figcaption class="frame-caption">
-                        <span id="clan-stage-caption">WOLF CLAN &mdash; GREY &amp; WHITE HERALDRY</span>
-                        <span class="mono-tag" id="clan-stage-tag">ID: valhalla-echoes:wolf</span>
-                    </figcaption>
+                    <img src="resources/clan_wolf.png" alt="Wolf Clan in Minecraft" class="feature-img clan-stage-img" id="clan-stage-img">
                 </figure>
 
-                <div class="clan-dossier-body">
+                <div aria-live="polite">
                     <div class="clan-dossier-head">
                         <div class="clan-crest-pedestal">
-                            <img src="resources/wolf_banner_pattern.png" alt="Active Clan Pattern" class="pixel-sprite" id="clan-dossier-icon">
+                            <img src="resources/wolf_banner_pattern.png" alt="" class="pixel-sprite" id="clan-dossier-icon">
                         </div>
-                        <div>
-                            <span class="clan-eyebrow" id="clan-dossier-eyebrow">PACK HUNTERS OF THE SNOWY TAIGA</span>
-                            <h3 id="clan-dossier-title">Wolf Clan</h3>
-                        </div>
+                        <h3 id="clan-dossier-title">Wolf Clan</h3>
                     </div>
-
-                    <p id="clan-dossier-desc">Relentless trackers and pack fighters who patrol snowy pine frontiers. Wolf Clan villages fly ash-grey banners and reward hunters who clear Draugr threats from their roads.</p>
-
-                    <div class="clan-meta-grid">
-                        <div class="clan-meta-cell">
-                            <span class="meta-k">HERALDRY COLORS</span>
-                            <span class="meta-v" id="clan-dossier-colors">White &amp; Gray</span>
-                        </div>
-                        <div class="clan-meta-cell">
-                            <span class="meta-k">RIVAL CLAN (-25% REP)</span>
-                            <span class="meta-v" id="clan-dossier-rival">Serpent Clan</span>
-                        </div>
-                    </div>
-
-                    <div class="clan-offerings-block">
-                        <span class="meta-k">CLAN-FAVORITE OFFERINGS</span>
-                        <div class="offering-pills" id="clan-dossier-offerings">
-                            <span class="offering-pill">Cooked Mutton <code>+6</code></span>
-                            <span class="offering-pill">Cooked Beef <code>+6</code></span>
-                            <span class="offering-pill">Bone <code>+3</code></span>
-                        </div>
-                        <p class="offerings-note">All clans also accept general treasures: <code>Runic Gem (+15)</code>, <code>Mystical Ingot (+12)</code>, <code>Mystical Essence (+10)</code>, and <code>Gold Ingot / Emerald (+4)</code>.</p>
-                    </div>
+                    <p id="clan-dossier-desc">Wolf scouts track their quarry in packs through the snowy taiga, keeping Draugr away from the roads between their settlements.</p>
+                    <p class="clan-rival">Rival clan <strong id="clan-dossier-rival">Serpent Clan</strong></p>
                 </div>
             </div>
         </div>
 
-        <!-- Reputation Standing Tiers & Rivalry Ledger -->
-        <div class="standing-panel">
-            <div class="standing-topbar">
-                <span>WORLD-PERSISTENT REPUTATION // RANGE -100 TO +150</span>
-                <span class="mono-tag">CROSS-CLAN RIVALRY: WOLF &harr; SERPENT &bull; BEAR &harr; RAVEN</span>
-            </div>
-            <div class="standing-ledger">
-                <div class="standing-tier tier-hostile">
-                    <div class="tier-head">
-                        <strong>Hostile</strong>
-                        <code>-100 .. -50</code>
-                    </div>
-                    <p>Clan Vikings attack on sight, reject all offerings, and rally nearby clanmates against you.</p>
-                </div>
-                <div class="standing-tier tier-neutral">
-                    <div class="tier-head">
-                        <strong>Neutral</strong>
-                        <code>-49 .. +24</code>
-                    </div>
-                    <p>Starting standing. Vikings accept offerings and only grow jealous if you flaunt sacred mystical gear.</p>
-                </div>
-                <div class="standing-tier tier-friendly">
-                    <div class="tier-head">
-                        <strong>Friendly</strong>
-                        <code>+25 .. +99</code>
-                    </div>
-                    <p>No gear jealousy. Vikings greet you warmly and toss reciprocal gifts—including clan banner patterns—on offerings.</p>
-                </div>
-                <div class="standing-tier tier-ally">
-                    <div class="tier-head">
-                        <strong>Ally</strong>
-                        <code>+100 .. +150</code>
-                    </div>
-                    <p>Full clan brotherhood: higher-tier gifts plus 45-second <strong>Strength</strong> or <strong>Regeneration</strong> battle blessings.</p>
-                </div>
-            </div>
-            <div class="clan-commands-bar">
-                <span class="cmd-bar-label">IN-GAME COMMANDS</span>
-                <div class="cmd-chips">
-                    <code>/clan</code>
-                    <code>/clan status</code>
-                    <code>/clan region</code>
-                    <code>/clan reputation &lt;get|set|add|reset&gt;</code>
-                    <code>/clan assign &lt;targets&gt; &lt;clan&gt;</code>
-                </div>
-            </div>
-        </div>
-
-        <!-- 2-Column Visual Showcase -->
-        <div class="clan-showcase-grid">
-            <article class="clan-showcase-card">
-                <figure class="forged-frame">
-                    <div class="frame-corner tl"></div>
-                    <div class="frame-corner tr"></div>
-                    <div class="frame-corner bl"></div>
-                    <div class="frame-corner br"></div>
-                    <img src="resources/clan_shields_3d.png" alt="3D Clan Targe Shields Showcase" class="feature-img">
-                    <figcaption class="frame-caption">
-                        <span>FIG. 02 &mdash; 3D CLAN TARGE SHIELDS</span>
-                        <span class="mono-tag">valhalla-echoes:clan</span>
-                    </figcaption>
-                </figure>
-                <div class="showcase-card-copy">
-                    <h4>3D Clan Targe Shields</h4>
-                    <p>Each clan equips its warriors with a dedicated 3D Targe Shield model and texture (both idle and blocking) displaying their emblem and clan tooltip.</p>
-                </div>
-            </article>
-
-            <article class="clan-showcase-card">
-                <figure class="forged-frame">
-                    <div class="frame-corner tl"></div>
-                    <div class="frame-corner tr"></div>
-                    <div class="frame-corner bl"></div>
-                    <div class="frame-corner br"></div>
-                    <img src="resources/clan_reputation_hud.png" alt="Clan Offerings and Reputation HUD Showcase" class="feature-img">
-                    <figcaption class="frame-caption">
-                        <span>FIG. 03 &mdash; OFFERINGS &amp; /CLAN HUD</span>
-                        <span class="mono-tag">ACTION BAR + CHAT</span>
-                    </figcaption>
-                </figure>
-                <div class="showcase-card-copy">
-                    <h4>Offerings &amp; Living World Events</h4>
-                    <p>Slay Draugr in clan lands (<code>+5</code>) or before Viking witnesses (<code>+10</code>) to trigger celebrations, or deliver offerings directly to raise standing across all 11 languages.</p>
-                </div>
-            </article>
-        </div>
+        <a class="btn btn-forged" href="wiki.html#clans"><span class="btn-label">Clans &amp; Reputation in the Wiki</span></a>
     </section>
 
-    <!-- UNIQUE ARTIFACTS PIXEL VITRINE -->
-    <section id="artifacts" class="vitrine-section">
-        <div class="vitrine-header">
-            <div>
-                <div class="eyebrow">CRAFTING REAGENTS &amp; RELICS</div>
-                <h2>Unique Artifacts &amp; Clan Heraldry</h2>
-            </div>
-            <p>Collect rare materials and Viking Clan Banner Patterns (Wolf, Raven, Bear, and Serpent) to customize your banners and shields on the Loom.</p>
-        </div>
-
-        <div class="artifact-vitrine">
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/runic_gem.png" alt="Runic Gem" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Runic Gem</h4>
-                    <code>valhalla-echoes:runic_gem</code>
-                </div>
-            </div>
-
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/mystical_ingot.png" alt="Mystical Ingot" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Mystical Ingot</h4>
-                    <code>valhalla-echoes:mystical_ingot</code>
-                </div>
-            </div>
-
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/obsidian_rod.png" alt="Obsidian Rod" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Obsidian Rod</h4>
-                    <code>valhalla-echoes:obsidian_rod</code>
-                </div>
-            </div>
-
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/mystical_essence.png" alt="Mystical Essence" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Mystical Essence</h4>
-                    <code>valhalla-echoes:mystical_essence</code>
-                </div>
-            </div>
-
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/suspicious_substance.png" alt="Suspicious Substance" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Suspicious Substance</h4>
-                    <code>valhalla-echoes:suspicious_substance</code>
-                </div>
-            </div>
-
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/wolf_banner_pattern.png" alt="Wolf Clan Banner Pattern" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Wolf Banner Pattern</h4>
-                    <code>valhalla-echoes:wolf_banner_pattern</code>
-                </div>
-            </div>
-
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/raven_banner_pattern.png" alt="Raven Clan Banner Pattern" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Raven Banner Pattern</h4>
-                    <code>valhalla-echoes:raven_banner_pattern</code>
-                </div>
-            </div>
-
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/bear_banner_pattern.png" alt="Bear Clan Banner Pattern" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Bear Banner Pattern</h4>
-                    <code>valhalla-echoes:bear_banner_pattern</code>
-                </div>
-            </div>
-
-            <div class="vitrine-item">
-                <div class="item-pedestal">
-                    <img src="resources/serpent_banner_pattern.png" alt="Serpent Clan Banner Pattern" class="pixel-sprite">
-                </div>
-                <div class="item-details">
-                    <h4>Serpent Banner Pattern</h4>
-                    <code>valhalla-echoes:serpent_banner_pattern</code>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- RUNIC HORIZONTAL DIVIDER -->
     <div class="runic-divider" aria-hidden="true">
         <span class="divider-line"></span>
         <span class="divider-glyph">&#5792; &bull; &#5817; &bull; &#5846;</span>
         <span class="divider-line"></span>
     </div>
 
-    <!-- UPCOMING HORIZONS & DEVELOPMENT ROADMAP (GITHUB README STYLE) -->
-    <section id="roadmap" class="roadmap-section">
-        <div class="section-heading">
-            <div class="eyebrow">FUTURE UPDATES &amp; MILESTONES</div>
-            <h2>Upcoming Features &amp; Roadmap</h2>
-        </div>
-
-        <div class="gh-readme-box">
-            <div class="gh-readme-header">
-                <div class="gh-header-left">
-                    <svg class="gh-doc-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                        <path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"></path>
-                    </svg>
-                    <span class="gh-filename">ROADMAP.md</span>
-                </div>
-                <a href="https://github.com/SebasMata/valhalla-echoes/blob/master/ROADMAP.md" target="_blank" rel="noopener noreferrer" class="gh-source-link">VIEW ON GITHUB &nearr;</a>
-            </div>
-            <div class="gh-markdown-body" id="roadmap-content">
-                <p class="roadmap-loading">Loading ROADMAP.md from repository...</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- RUNIC HORIZONTAL DIVIDER -->
-    <div class="runic-divider" aria-hidden="true">
-        <span class="divider-line"></span>
-        <span class="divider-glyph">&#5792; &bull; &#5817; &bull; &#5846;</span>
-        <span class="divider-line"></span>
-    </div>
-
-    <!-- TERMINAL / LAUNCHER INSTALLATION GUIDE -->
-    <section id="installation" class="install-section">
-        <div class="section-heading">
-            <div class="eyebrow">DEPLOYMENT INSTRUCTIONS</div>
-            <h2>Installation Guide</h2>
-            <p>Follow these steps to install <strong>Valhalla Echoes</strong> for Minecraft Java Edition <strong data-release-mc>26.3</strong>:</p>
-        </div>
-
-        <div class="launcher-panel">
-            <div class="launcher-topbar">
-                <span class="topbar-title">FABRIC DEPLOYMENT // MINECRAFT <span data-release-mc>26.3</span> (<span data-release-java>JAVA 25+</span>)</span>
-                <span class="topbar-status">STATUS: READY</span>
-            </div>
-
-            <div class="launcher-steps">
-                <div class="step-row">
-                    <div class="step-num">01</div>
-                    <div class="step-body">
-                        <div class="step-title">Install Fabric Loader</div>
-                        <p>Download and run the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric Installer</a> (<strong data-release-loader>Fabric 0.20.1+</strong>) for <strong>Minecraft <span data-release-mc>26.3</span></strong> (requires <strong data-release-java>Java 25+</strong>).</p>
-                    </div>
-                </div>
-
-                <div class="step-row">
-                    <div class="step-num">02</div>
-                    <div class="step-body">
-                        <div class="step-title">Add Required Dependency</div>
-                        <p>Download <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric API (&gt;=0.166.2+26.3)</a> and place it inside your mods directory:</p>
-                        <div class="cmd-box">
-                            <code id="path-mods-1">.minecraft/mods</code>
-                            <button type="button" class="copy-btn" data-copy=".minecraft/mods">COPY PATH</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="step-row">
-                    <div class="step-num">03</div>
-                    <div class="step-body">
-                        <div class="step-title">Download Valhalla Echoes</div>
-                        <p>Download the <a href="download.html" class="dep-badge dep-crimson">Valhalla Echoes (<span data-release-version>0.6.3-beta</span>)</a> release package.</p>
-                        <div class="cmd-box">
-                            <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code>
-                            <button type="button" class="copy-btn" data-copy="valhalla-echoes-v0.6.3-beta.jar" data-release-copy-filename>COPY FILENAME</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="step-row">
-                    <div class="step-num">04</div>
-                    <div class="step-body">
-                        <div class="step-title">Deploy to Mods Folder &amp; Launch</div>
-                        <p>Move <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code> into <code>.minecraft/mods</code>, select the <strong>fabric-loader-<span data-release-mc>26.3</span></strong> profile in your launcher, and start the game.</p>
-                    </div>
-                </div>
-            </div>
+    <section class="home-closing" aria-labelledby="home-closing-title">
+        <h2 id="home-closing-title">Play Valhalla Echoes</h2>
+        <p>Get the mod for Fabric or explore its mechanics in the wiki.</p>
+        <div class="button-group">
+            <a href="download.html" class="btn btn-crimson"><span class="btn-label">Downloads</span></a>
+            <a href="wiki.html" class="btn btn-forged"><span class="btn-label">Explore the Wiki</span></a>
         </div>
     </section>
 
@@ -733,12 +427,10 @@
         <div class="footer-col">
             <h4>Navigation</h4>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="download.html">Download Releases</a></li>
-                <li><a href="#features">Key Features</a></li>
-                <li><a href="#clans">Viking Clans</a></li>
-                <li><a href="#roadmap">Upcoming &amp; Roadmap</a></li>
-                <li><a href="#installation">Installation Guide</a></li>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="wiki.html">Wiki</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="download.html">Downloads</a></li>
             </ul>
         </div>
 
@@ -762,235 +454,6 @@
 <script src="scripts/releases.js" defer></script>
 
 <script>
-    document.querySelectorAll('.copy-btn').forEach(button => {
-        button.addEventListener('click', () => {
-            const text = button.getAttribute('data-copy');
-            navigator.clipboard.writeText(text).then(() => {
-                const original = button.textContent;
-                button.textContent = 'COPIED';
-                button.classList.add('copied');
-                setTimeout(() => {
-                    button.textContent = original;
-                    button.classList.remove('copied');
-                }, 1600);
-            });
-        });
-    });
-
-    function escapeHtml(str) {
-        return str
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-    }
-
-    function formatInlineMarkdown(text) {
-        return escapeHtml(text)
-            .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
-            .replace(/`([^`]+)`/g, '<code>$1</code>')
-            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-            .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
-    }
-
-    function splitTableRow(row) {
-        let trimmed = row.trim();
-        if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
-        if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1);
-        return trimmed.split('|').map(cell => cell.trim());
-    }
-
-    function isTableSeparator(line) {
-        return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim());
-    }
-
-    function getColumnAlignments(separatorLine) {
-        return splitTableRow(separatorLine).map(cell => {
-            if (cell.startsWith(':') && cell.endsWith(':')) return 'center';
-            if (cell.endsWith(':')) return 'right';
-            return 'left';
-        });
-    }
-
-    function getKanbanColumnType(headerText) {
-        const normalized = headerText.trim().toLowerCase();
-        if (normalized === 'to do' || normalized === 'todo') return 'todo';
-        if (normalized === 'wip' || normalized === 'in progress') return 'wip';
-        if (normalized === 'done' || normalized === 'completed') return 'done';
-        return '';
-    }
-
-    function renderMarkdownTable(headers, alignments, rows) {
-        const colTypes = headers.map(getKanbanColumnType);
-        const isKanban = colTypes.filter(Boolean).length >= 2;
-
-        if (isKanban) {
-            const columnsHtml = headers.map((header, colIdx) => {
-                const colType = colTypes[colIdx] || 'default';
-                const cards = rows
-                    .map(row => (row[colIdx] || '').trim())
-                    .filter(cell => cell.length > 0);
-
-                const cardsHtml = cards.length > 0
-                    ? cards.map(cell => `<div class="gh-kanban-card">${formatInlineMarkdown(cell)}</div>`).join('')
-                    : '<div class="gh-kanban-empty">No items</div>';
-
-                return `
-                    <div class="gh-kanban-col" data-col="${colType}">
-                        <div class="gh-kanban-col-header">
-                            <span class="gh-kanban-col-title">${formatInlineMarkdown(header)}</span>
-                            <span class="gh-kanban-count">${cards.length}</span>
-                        </div>
-                        <div class="gh-kanban-cards">${cardsHtml}</div>
-                    </div>`;
-            }).join('');
-
-            return `<div class="gh-kanban-board" style="--kanban-cols: ${headers.length};">${columnsHtml}</div>`;
-        }
-
-        const theadHtml = headers
-            .map((h, idx) => `<th style="text-align: ${alignments[idx] || 'left'};">${formatInlineMarkdown(h)}</th>`)
-            .join('');
-
-        const tbodyHtml = rows.map(row => {
-            const cellsHtml = headers.map((_, idx) => {
-                const cell = (row[idx] || '').trim();
-                const align = alignments[idx] || 'left';
-                const emptyClass = cell ? '' : ' class="is-empty"';
-                return `<td${emptyClass} style="text-align: ${align};">${cell ? formatInlineMarkdown(cell) : ''}</td>`;
-            }).join('');
-            return `<tr>${cellsHtml}</tr>`;
-        }).join('');
-
-        return `
-            <div class="gh-table-wrap">
-                <table class="gh-table">
-                    <thead><tr>${theadHtml}</tr></thead>
-                    <tbody>${tbodyHtml}</tbody>
-                </table>
-            </div>`;
-    }
-
-    function renderGitHubMarkdown(md) {
-        const lines = md.replace(/\r\n/g, '\n').split('\n');
-        let html = '';
-        let inList = false;
-
-        for (let i = 0; i < lines.length; i++) {
-            const line = lines[i].trim();
-
-            if (!line) {
-                if (inList) {
-                    html += '</ul>';
-                    inList = false;
-                }
-                continue;
-            }
-
-            if (line.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
-                if (inList) {
-                    html += '</ul>';
-                    inList = false;
-                }
-                const headers = splitTableRow(line);
-                const alignments = getColumnAlignments(lines[i + 1]);
-                const rows = [];
-                i += 2;
-                while (i < lines.length && lines[i].trim() && lines[i].includes('|')) {
-                    rows.push(splitTableRow(lines[i]));
-                    i++;
-                }
-                i--;
-                html += renderMarkdownTable(headers, alignments, rows);
-                continue;
-            }
-
-            if (/^---+$/.test(line)) {
-                if (inList) {
-                    html += '</ul>';
-                    inList = false;
-                }
-                html += '<hr class="gh-hr">';
-                continue;
-            }
-
-            const headingMatch = line.match(/^(#{1,4})\s+(.*)$/);
-            if (headingMatch) {
-                if (inList) {
-                    html += '</ul>';
-                    inList = false;
-                }
-                const level = headingMatch[1].length;
-                const content = formatInlineMarkdown(headingMatch[2]);
-                html += `<h${level} class="gh-h${level}">${content}</h${level}>`;
-                continue;
-            }
-
-            const taskMatch = line.match(/^-\s+\[([ xX])]\s+(.*)$/);
-            if (taskMatch) {
-                if (!inList) {
-                    html += '<ul class="gh-task-list">';
-                    inList = true;
-                }
-                const checked = taskMatch[1].toLowerCase() === 'x';
-                const itemText = formatInlineMarkdown(taskMatch[2]);
-                html += `
-                    <li class="gh-task-item ${checked ? 'is-completed' : 'is-pending'}">
-                        <input type="checkbox" class="gh-checkbox" disabled ${checked ? 'checked' : ''}>
-                        <span class="gh-task-label">${itemText}</span>
-                    </li>`;
-                continue;
-            }
-
-            const bulletMatch = line.match(/^-\s+(.*)$/);
-            if (bulletMatch) {
-                if (!inList) {
-                    html += '<ul class="gh-list">';
-                    inList = true;
-                }
-                html += `<li>${formatInlineMarkdown(bulletMatch[1])}</li>`;
-                continue;
-            }
-
-            if (inList) {
-                html += '</ul>';
-                inList = false;
-            }
-            html += `<p>${formatInlineMarkdown(line)}</p>`;
-        }
-
-        if (inList) {
-            html += '</ul>';
-        }
-
-        return html;
-    }
-
-    async function loadRoadmap() {
-        const container = document.getElementById('roadmap-content');
-        const sources = [
-            '../ROADMAP.md',
-            'https://raw.githubusercontent.com/SebasMata/valhalla-echoes/master/ROADMAP.md',
-            'ROADMAP.md'
-        ];
-
-        for (const url of sources) {
-            try {
-                const response = await fetch(url, { cache: 'no-store' });
-                if (response.ok) {
-                    const markdown = await response.text();
-                    container.innerHTML = renderGitHubMarkdown(markdown);
-                    return;
-                }
-            } catch (_) {
-                // Continue to next source
-            }
-        }
-
-        container.innerHTML = `<p>Unable to load live roadmap preview. <a href="https://github.com/SebasMata/valhalla-echoes/blob/master/ROADMAP.md" target="_blank" rel="noopener noreferrer" class="dep-badge">View ROADMAP.md on GitHub &nearr;</a></p>`;
-    }
-
-    loadRoadmap();
-
     // KEY FEATURES 20-SECOND SLIDESHOW & VILLAGE GALLERY
     (function initFeatureSlideshow() {
         const slides = Array.from(document.querySelectorAll('.feature-slide'));
@@ -1087,7 +550,7 @@
                 }
 
                 villageThumbs.forEach(t => t.classList.toggle('is-selected', t === thumb));
-                // Reset the 10s feature timer so the user can inspect the selected village photo
+                // Reset the feature timer so the user can inspect the selected village photo
                 resetTimer();
             });
         });
@@ -1095,125 +558,57 @@
         resetTimer();
     })();
 
-    // VIKING CLAN CODEX SELECTOR
-    (function initClanCodex() {
+    // VIKING CLAN SELECTOR
+    (function initClanSelector() {
         const clanData = {
             wolf: {
                 title: 'Wolf Clan',
-                eyebrow: 'PACK HUNTERS OF THE SNOWY TAIGA',
-                desc: 'Relentless trackers and pack fighters who patrol snowy pine frontiers. Wolf Clan villages fly ash-grey banners and reward hunters who clear Draugr threats from their roads.',
-                colors: 'White & Gray',
-                rival: 'Serpent Clan',
-                icon: 'resources/wolf_banner_pattern.png',
-                image: 'resources/clan_wolf.png',
-                alt: 'Wolf Clan Showcase',
-                caption: 'WOLF CLAN — GREY & WHITE HERALDRY',
-                tag: 'ID: valhalla-echoes:wolf',
-                offerings: [
-                    { name: 'Cooked Mutton', rep: '+6' },
-                    { name: 'Cooked Beef', rep: '+6' },
-                    { name: 'Bone', rep: '+3' }
-                ]
+                desc: 'Wolf scouts track their quarry in packs through the snowy taiga, keeping Draugr away from the roads between their settlements.',
+                rival: 'Serpent Clan'
             },
             raven: {
                 title: 'Raven Clan',
-                eyebrow: 'WATCHERS OF ODIN & RUNELORE',
-                desc: 'Keen-eyed scouts and keepers of mystic relics drawn to rare stones and the Void. Raven Clan warriors carry cyan-crested 3D Targe Shields and favor esoteric offerings.',
-                colors: 'White & Cyan',
-                rival: 'Bear Clan',
-                icon: 'resources/raven_banner_pattern.png',
-                image: 'resources/clan_raven.png',
-                alt: 'Raven Clan Showcase',
-                caption: 'RAVEN CLAN — CYAN & WHITE HERALDRY',
-                tag: 'ID: valhalla-echoes:raven',
-                offerings: [
-                    { name: 'Ender Pearl', rep: '+8' },
-                    { name: 'Amethyst Shard', rep: '+6' },
-                    { name: 'Feather', rep: '+3' }
-                ]
+                desc: 'Raven scouts seek relics and study ancient runes. Their warriors carry cyan-crested shields into battle.',
+                rival: 'Bear Clan'
             },
             bear: {
                 title: 'Bear Clan',
-                eyebrow: 'IRONCLAD GUARDIANS OF THE GREAT HALLS',
-                desc: 'Fierce berserkers and steadfast defenders draped in crimson banners. Bear Clan strongholds prize hearty provisions from the wilderness and stand firm against undead incursions.',
-                colors: 'White & Red',
-                rival: 'Raven Clan',
-                icon: 'resources/bear_banner_pattern.png',
-                image: 'resources/clan_bear.png',
-                alt: 'Bear Clan Showcase',
-                caption: 'BEAR CLAN — CRIMSON & WHITE HERALDRY',
-                tag: 'ID: valhalla-echoes:bear',
-                offerings: [
-                    { name: 'Honey Bottle', rep: '+6' },
-                    { name: 'Cooked Salmon', rep: '+6' },
-                    { name: 'Sweet Berries', rep: '+3' }
-                ]
+                desc: 'Bear berserkers guard their great halls under crimson banners and stand their ground against Draugr raids.',
+                rival: 'Raven Clan'
             },
             serpent: {
                 title: 'Serpent Clan',
-                eyebrow: 'RAIDERS OF THE FROZEN SEA',
-                desc: 'Cunning seafarers and treasure seekers who wear emerald serpent heraldry across their shields and sails. They trade favor most generously for ocean relics and precious gems.',
-                colors: 'White & Green',
-                rival: 'Wolf Clan',
-                icon: 'resources/serpent_banner_pattern.png',
-                image: 'resources/clan_serpent.png',
-                alt: 'Serpent Clan Showcase',
-                caption: 'SERPENT CLAN — EMERALD & WHITE HERALDRY',
-                tag: 'ID: valhalla-echoes:serpent',
-                offerings: [
-                    { name: 'Nautilus Shell', rep: '+8' },
-                    { name: 'Prismarine Shard', rep: '+6' },
-                    { name: 'Emerald', rep: '+6' }
-                ]
+                desc: 'Serpent seafarers brave icy waters in search of relics, carrying emerald serpent heraldry on shields and sails.',
+                rival: 'Wolf Clan'
             }
         };
 
         const tabs = Array.from(document.querySelectorAll('.clan-tab'));
         const stage = document.getElementById('clan-codex-stage');
-        const imgEl = document.getElementById('clan-stage-img');
-        const captionEl = document.getElementById('clan-stage-caption');
-        const tagEl = document.getElementById('clan-stage-tag');
-        const iconEl = document.getElementById('clan-dossier-icon');
-        const eyebrowEl = document.getElementById('clan-dossier-eyebrow');
-        const titleEl = document.getElementById('clan-dossier-title');
-        const descEl = document.getElementById('clan-dossier-desc');
-        const colorsEl = document.getElementById('clan-dossier-colors');
-        const rivalEl = document.getElementById('clan-dossier-rival');
-        const offeringsEl = document.getElementById('clan-dossier-offerings');
-
-        function selectClan(clanId) {
-            const data = clanData[clanId];
-            if (!data) return;
-
-            tabs.forEach(tab => {
-                const active = tab.getAttribute('data-clan') === clanId;
-                tab.classList.toggle('is-active', active);
-                tab.setAttribute('aria-selected', active ? 'true' : 'false');
-            });
-
-            if (stage) stage.setAttribute('data-active-clan', clanId);
-            if (imgEl) {
-                imgEl.src = data.image;
-                imgEl.alt = data.alt;
-            }
-            if (captionEl) captionEl.textContent = data.caption;
-            if (tagEl) tagEl.textContent = data.tag;
-            if (iconEl) iconEl.src = data.icon;
-            if (eyebrowEl) eyebrowEl.textContent = data.eyebrow;
-            if (titleEl) titleEl.textContent = data.title;
-            if (descEl) descEl.textContent = data.desc;
-            if (colorsEl) colorsEl.textContent = data.colors;
-            if (rivalEl) rivalEl.textContent = data.rival;
-            if (offeringsEl) {
-                offeringsEl.innerHTML = data.offerings
-                    .map(o => `<span class="offering-pill">${escapeHtml(o.name)} <code>${escapeHtml(o.rep)}</code></span>`)
-                    .join('');
-            }
-        }
+        const image = document.getElementById('clan-stage-img');
+        const icon = document.getElementById('clan-dossier-icon');
+        const title = document.getElementById('clan-dossier-title');
+        const description = document.getElementById('clan-dossier-desc');
+        const rival = document.getElementById('clan-dossier-rival');
 
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                selectClan(tab.getAttribute('data-clan'));
+                const clanId = tab.dataset.clan;
+                const clan = clanData[clanId];
+
+                tabs.forEach(option => {
+                    const active = option === tab;
+                    option.classList.toggle('is-active', active);
+                    option.setAttribute('aria-pressed', String(active));
+                });
+
+                stage.dataset.activeClan = clanId;
+                image.src = 'resources/clan_' + clanId + '.png';
+                image.alt = clan.title + ' in Minecraft';
+                icon.src = 'resources/' + clanId + '_banner_pattern.png';
+                title.textContent = clan.title;
+                description.textContent = clan.desc;
+                rival.textContent = clan.rival;
             });
         });
     })();
