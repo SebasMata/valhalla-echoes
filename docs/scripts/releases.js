@@ -4,8 +4,9 @@
     const CONFIG = {
         modrinthSlug: 'valhalla-echoes',
         githubRepo: 'sebasmata/valhalla-echoes',
-        cacheKey: 'valhalla_echoes_releases_cache_v1',
+        cacheKey: 'valhalla_echoes_releases_cache_v2',
         cacheTtlMs: 15 * 60 * 1000, // 15 minutes
+        partialCacheTtlMs: 60 * 1000,
         fetchTimeoutMs: 8000,
         modrinthProjectUrl: 'https://api.modrinth.com/v2/project/valhalla-echoes',
         modrinthVersionsUrl: 'https://api.modrinth.com/v2/project/valhalla-echoes/version',
@@ -234,8 +235,7 @@
             f.filename.toLowerCase().endsWith('.jar') &&
             !EXCLUDED_JAR_PATTERN.test(f.filename)
         );
-        const candidates = jarFiles.length > 0 ? jarFiles : files;
-        return candidates.find(f => f.primary) || candidates[0] || null;
+        return jarFiles.find(f => f.primary) || jarFiles[0] || null;
     }
 
     function pickPrimaryGitHubAsset(assets) {
@@ -342,7 +342,8 @@
             if (!raw) return null;
             const parsed = JSON.parse(raw);
             if (!parsed || !Array.isArray(parsed.releases) || parsed.releases.length === 0) return null;
-            if (Date.now() - Number(parsed.cachedAt) > CONFIG.cacheTtlMs) return null;
+            const ttl = parsed.partial ? CONFIG.partialCacheTtlMs : CONFIG.cacheTtlMs;
+            if (Date.now() - Number(parsed.cachedAt) > ttl) return null;
             return parsed;
         } catch (_) {
             return null;
@@ -425,21 +426,29 @@
             if (cached) return cached;
         }
 
-        try {
-            const modrinthData = await loadFromModrinth();
-            writeCache(modrinthData);
-            return modrinthData;
-        } catch (_) {
-            // Fall through to GitHub Releases API
-        }
+        const [modrinthResult, githubResult] = await Promise.allSettled([
+            loadFromModrinth(),
+            loadFromGitHub()
+        ]);
+        const modrinth = modrinthResult.value;
+        const github = githubResult.value;
+        if (!modrinth && !github) return null;
 
-        try {
-            const githubData = await loadFromGitHub();
-            writeCache(githubData);
-            return githubData;
-        } catch (_) {
-            return null;
-        }
+        // Prefer Modrinth's metadata for releases mirrored on both platforms.
+        const mirroredVersions = new Set(modrinth?.releases.map(release => release.version));
+        const releases = [
+            ...(modrinth?.releases || []),
+            ...(github?.releases.filter(release => !mirroredVersions.has(release.version)) || [])
+        ].sort((a, b) => (Date.parse(b.dateIso) || 0) - (Date.parse(a.dateIso) || 0));
+
+        const bundle = {
+            source: releases[0].source,
+            project: modrinth?.project || null,
+            releases,
+            partial: !modrinth || !github
+        };
+        writeCache(bundle);
+        return bundle;
     }
 
     function applyGlobalBindings(bundle) {
@@ -475,15 +484,20 @@
         });
 
         document.querySelectorAll('[data-release-size]').forEach(el => {
-            if (latest.fileSizeFormatted) el.textContent = latest.fileSizeFormatted;
+            el.hidden = !latest.fileSizeFormatted;
+            el.textContent = latest.fileSizeFormatted ? ' • ' + latest.fileSizeFormatted : '';
         });
 
         document.querySelectorAll('[data-release-download-link]').forEach(el => {
             el.setAttribute('href', latest.downloadUrl);
         });
 
-        document.querySelectorAll('[data-release-modrinth-link]').forEach(el => {
-            el.setAttribute('href', latest.source === 'modrinth' ? latest.modrinthUrl : latest.pageUrl);
+        document.querySelectorAll('[data-release-page-link]').forEach(el => {
+            el.setAttribute('href', latest.pageUrl);
+        });
+
+        document.querySelectorAll('[data-release-page-label]').forEach(el => {
+            el.textContent = latest.source === 'modrinth' ? 'Get it on Modrinth' : 'Get it on GitHub';
         });
 
         document.querySelectorAll('[data-release-source]').forEach(el => {
@@ -546,9 +560,15 @@
         const selectEl = document.querySelector('[data-release-select]');
         if (!selectEl) return;
 
-        let releases = bundle ? bundle.releases : readStaticOptionsFromSelect(selectEl);
+        const releases = bundle ? bundle.releases : readStaticOptionsFromSelect(selectEl);
 
         if (bundle && bundle.releases.length > 0) {
+            // Keep an older build the user selected while the APIs were loading.
+            const selected = selectEl.selectedIndex > 0 ? selectEl.selectedOptions[0] : null;
+            const previousIndex = selected
+                ? releases.findIndex(release => release.id === selected.dataset.id || release.version === selected.value)
+                : -1;
+
             selectEl.innerHTML = '';
             bundle.releases.forEach((rel, idx) => {
                 const option = document.createElement('option');
@@ -558,6 +578,7 @@
                     : `${rel.version} — Minecraft ${rel.mcDisplay}`;
                 selectEl.appendChild(option);
             });
+            if (previousIndex >= 0) selectEl.selectedIndex = previousIndex;
             renderReleaseMatrix(bundle.releases);
         }
 

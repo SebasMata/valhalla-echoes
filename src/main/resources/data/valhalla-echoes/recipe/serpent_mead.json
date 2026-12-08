@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "valhalla-echoes:classic_mead",
+    "minecraft:spider_eye",
+    "valhalla-echoes:mystical_essence"
+  ],
+  "result": {
+    "id": "valhalla-echoes:serpent_mead",
+    "count": 1
+  }
+}

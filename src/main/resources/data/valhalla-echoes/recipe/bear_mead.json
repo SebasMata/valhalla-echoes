@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "valhalla-echoes:classic_mead",
+    "minecraft:golden_apple"
+  ],
+  "result": {
+    "id": "valhalla-echoes:bear_mead",
+    "count": 1
+  }
+}
