@@ -17,6 +17,29 @@
 
     const STATIC_FALLBACK_RELEASES = [
         {
+            id: '0.7.2',
+            source: 'github',
+            version: '0.7.2',
+            name: 'Valhalla Echoes 0.7.2',
+            channel: 'RELEASE',
+            mcVersions: ['26.3'],
+            mcDisplay: '26.3',
+            loader: 'Fabric 0.20.1+',
+            java: 'Java 25+',
+            javaShort: '25+',
+            dateIso: '2026-12-08T00:00:00Z',
+            dateFormatted: 'Dec 8, 2026',
+            fileName: 'valhalla-echoes-0.7.2.jar',
+            fileSize: 0,
+            fileSizeFormatted: '',
+            downloadUrl: 'https://github.com/sebasmata/valhalla-echoes/releases/download/v0.7.2/valhalla-echoes-0.7.2.jar',
+            modrinthUrl: 'https://modrinth.com/mod/valhalla-echoes/versions',
+            pageUrl: 'https://github.com/sebasmata/valhalla-echoes/releases/tag/v0.7.2',
+            downloads: 0,
+            notes: 'Maintenance & visual polish update reworking 27 textures in modern vanilla pixel-art style: all 5 Nordic foods, 5 clan mead bottles, 6 Wooden Tankard variants, all 4 Viking Barrel faces, Draugr Ash, the Draugr Spawn Egg, and all 5 status effect HUD icons.',
+            summary: 'Visual & icon rework of 27 textures covering Nordic foods, mead bottles, Wooden Tankards, Viking Barrel faces, Draugr Ash, Draugr Spawn Egg, and status effect icons.'
+        },
+        {
             id: '0.7.1',
             source: 'github',
             version: '0.7.1',
