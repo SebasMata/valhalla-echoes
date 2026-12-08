@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki | Valhalla Echoes Mod</title>
+    <link rel="icon" type="image/png" href="resources/axe_icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/common.css?v=20261208">
+    <link rel="stylesheet" href="styles/wiki.css?v=20261208">
+</head>
+<body class="route-page">
+<nav class="top-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <img src="resources/logo_medium.png" alt="Valhalla Echoes" class="nav-logo">
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="wiki.html" class="nav-link" aria-current="page">Wiki</a>
+            <a href="roadmap.html" class="nav-link">Roadmap</a>
+            <a href="download.html" class="nav-link">Downloads</a>
+        </div>
+        <a href="https://modrinth.com/mod/valhalla-echoes" class="nav-btn nav-btn-modrinth" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
+    </div>
+</nav>
+
+<main class="route-main wiki-main">
+    <header class="wiki-header">
+        <h1>Valhalla Echoes Wiki</h1>
+        <p>Game mechanics and item IDs through v0.7.1.</p>
+    </header>
+
+    <div class="wiki-tabs" id="wiki-tabs" aria-label="Wiki topics">
+        <a id="wiki-tab-clans" href="#clans">Clans &amp; Reputation</a>
+        <a id="wiki-tab-gear" href="#gear">Gear &amp; Artifacts</a>
+        <a id="wiki-tab-food" href="#food">Food &amp; Mead</a>
+        <a id="wiki-tab-potions" href="#potions">Potions &amp; Effects</a>
+    </div>
+
+    <section class="wiki-panel" id="clans" aria-labelledby="wiki-tab-clans">
+        <h2>Clans &amp; Reputation</h2>
+        <p>Reputation starts at 0 and is tracked separately for each clan. Give offerings to Mystical Vikings or hunt Draugr in their territory to improve your standing.</p>
+        <p class="wiki-note"><strong>Rivals</strong> Wolf ↔ Serpent and Raven ↔ Bear. Gameplay gains of at least 4 points cost the rival clan one quarter of the gain, rounded down.</p>
+
+        <table class="wiki-table wiki-reputation">
+            <caption>Reputation levels</caption>
+            <thead>
+                <tr><th scope="col">Standing</th><th scope="col">Points</th><th scope="col">Viking behavior</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Hostile</th><td>−100 to −50</td><td>Attacks on sight and refuses offerings.</td></tr>
+                <tr><th scope="row">Neutral</th><td>−49 to +24</td><td>Accepts offerings unless angered.</td></tr>
+                <tr><th scope="row">Friendly</th><td>+25 to +99</td><td>May return a gift for an offering worth at least 6 points.</td></tr>
+                <tr><th scope="row">Ally</th><td>+100 to +150</td><td>Offerings worth at least 6 points grant 45 seconds of Strength or Regeneration and may earn a gift.</td></tr>
+            </tbody>
+        </table>
+
+        <table class="wiki-table wiki-offerings">
+            <caption>Offerings and reputation points</caption>
+            <thead>
+                <tr><th scope="col">Offering</th><th scope="col">Points</th></tr>
+            </thead>
+            <tbody>
+                <tr class="wiki-row-group"><th colspan="2" scope="rowgroup">All clans</th></tr>
+                <tr><th scope="row">Runic Gem</th><td>+15</td></tr>
+                <tr><th scope="row">Mystical Ingot</th><td>+12</td></tr>
+                <tr><th scope="row">Mystical Essence</th><td>+10</td></tr>
+                <tr><th scope="row">Valhalla Stew</th><td>+8</td></tr>
+                <tr><th scope="row">Bottle of Classic Mead</th><td>+7</td></tr>
+                <tr><th scope="row">Tankard of Classic Mead</th><td>+5</td></tr>
+                <tr><th scope="row">Gold Ingot or Emerald</th><td>+4</td></tr>
+            </tbody>
+            <tbody>
+                <tr class="wiki-row-group"><th colspan="2" scope="rowgroup">Wolf Clan</th></tr>
+                <tr><th scope="row">Bottle of Wolf Clan Mead</th><td>+12</td></tr>
+                <tr><th scope="row">Tankard of Wolf Clan Mead</th><td>+9</td></tr>
+                <tr><th scope="row">Cooked Mutton or Cooked Beef</th><td>+6</td></tr>
+                <tr><th scope="row">Bone</th><td>+3</td></tr>
+            </tbody>
+            <tbody>
+                <tr class="wiki-row-group"><th colspan="2" scope="rowgroup">Raven Clan</th></tr>
+                <tr><th scope="row">Bottle of Raven Clan Mead</th><td>+12</td></tr>
+                <tr><th scope="row">Tankard of Raven Clan Mead</th><td>+9</td></tr>
+                <tr><th scope="row">Ender Pearl</th><td>+8</td></tr>
+                <tr><th scope="row">Amethyst Shard</th><td>+6</td></tr>
+                <tr><th scope="row">Feather</th><td>+3</td></tr>
+            </tbody>
+            <tbody>
+                <tr class="wiki-row-group"><th colspan="2" scope="rowgroup">Bear Clan</th></tr>
+                <tr><th scope="row">Bottle of Bear Clan Mead</th><td>+12</td></tr>
+                <tr><th scope="row">Tankard of Bear Clan Mead</th><td>+9</td></tr>
+                <tr><th scope="row">Honey Bottle or Cooked Salmon</th><td>+6</td></tr>
+                <tr><th scope="row">Sweet Berries</th><td>+3</td></tr>
+            </tbody>
+            <tbody>
+                <tr class="wiki-row-group"><th colspan="2" scope="rowgroup">Serpent Clan</th></tr>
+                <tr><th scope="row">Bottle of Serpent Clan Mead</th><td>+12</td></tr>
+                <tr><th scope="row">Tankard of Serpent Clan Mead</th><td>+9</td></tr>
+                <tr><th scope="row">Nautilus Shell</th><td>+8</td></tr>
+                <tr><th scope="row">Prismarine Shard or Emerald</th><td>+6</td></tr>
+            </tbody>
+        </table>
+
+        <p>Clan-specific points override general values. An Emerald gives +6 with Serpent and +4 with the other clans.</p>
+
+        <div class="wiki-section">
+            <h3>Clan commands</h3>
+            <dl class="wiki-commands">
+                <div><dt><code>/clan</code> or <code>/clan status</code></dt><dd>Show your reputation with all four clans.</dd></div>
+                <div><dt><code>/clan region</code></dt><dd>Identify which clan controls your current region.</dd></div>
+            </dl>
+            <details class="wiki-details">
+                <summary>Administrator commands</summary>
+                <p>Clan IDs are <code>wolf</code>, <code>raven</code>, <code>bear</code>, and <code>serpent</code>. Square brackets mark optional arguments.</p>
+                <dl class="wiki-commands">
+                    <div><dt><code>/clan assign &lt;targets&gt; &lt;clan&gt;</code></dt><dd>Assign selected Mystical Vikings to a clan and update their clan gear.</dd></div>
+                    <div><dt><code>/clan reputation get &lt;player&gt; [clan]</code></dt><dd>Read a player's standing with one clan or all clans.</dd></div>
+                    <div><dt><code>/clan reputation set &lt;player&gt; &lt;clan&gt; &lt;amount&gt;</code></dt><dd>Set reputation from −100 to +150.</dd></div>
+                    <div><dt><code>/clan reputation add &lt;player&gt; &lt;clan&gt; &lt;delta&gt;</code></dt><dd>Add or subtract reputation without applying a rivalry penalty.</dd></div>
+                    <div><dt><code>/clan reputation reset &lt;player&gt; [clan]</code></dt><dd>Reset reputation to 0 for one clan or all clans.</dd></div>
+                </dl>
+            </details>
+        </div>
+    </section>
+
+    <section class="wiki-panel" id="gear" aria-labelledby="wiki-tab-gear">
+        <h2>Gear &amp; Artifacts</h2>
+        <p>Item IDs on this page use the <code>valhalla-echoes:</code> namespace.</p>
+
+        <div class="wiki-section">
+            <h3>Mystical set</h3>
+            <p>Forge the helmet, chestplate, leggings, and boots with Mystical Ingots. Each armor piece has 2,048 durability. The Mystical Sword, Axe, Pickaxe, and Shovel have 8,192 durability.</p>
+        </div>
+
+        <div class="wiki-feature wiki-section">
+            <img src="resources/clan_shields_3d.png" alt="3D Targe Shields with the four clan designs" class="wiki-screenshot" loading="lazy">
+            <div>
+                <h3>3D Clan Targe Shield</h3>
+                <p>Raise the <code>targe_shield</code> just before a frontal hit. A parry in the first 5 ticks (0.25 seconds) blocks eligible damage, knocks back melee attackers, and costs 2 durability. The parry cooldown is normally 40 ticks (2 seconds).</p>
+                <p>Vikings carry Wolf (gray and white), Raven (cyan and white), Bear (red and white), or Serpent (green and white) variants of the same shield.</p>
+            </div>
+        </div>
+
+        <div class="wiki-feature wiki-section">
+            <img src="resources/horned_helmet.png" alt="" class="wiki-sprite wiki-sprite-large" loading="lazy">
+            <div>
+                <h3>3D Horned Helmet</h3>
+                <p>Wear the <code>horned_helmet</code> for an 85% chance to deal 3 points of thorns damage to a melee attacker after taking an unblocked hit.</p>
+            </div>
+        </div>
+
+        <div class="wiki-section">
+            <h3>Materials</h3>
+            <ul class="wiki-entries">
+                <li class="wiki-entry">
+                    <img src="resources/runic_gem.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Runic Gem</h4>
+                        <code>runic_gem</code>
+                        <p>Crafted from an Emerald and Mystical Essence. Also a rare Draugr drop and the reagent for Runic Ward.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/mystical_ingot.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Mystical Ingot</h4>
+                        <code>mystical_ingot</code>
+                        <p>Crafted from Netherite Ingots, Diamonds, and a Runic Gem. Used to forge Mystical gear and the Targe Shield.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/obsidian_rod.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Obsidian Rod</h4>
+                        <code>obsidian_rod</code>
+                        <p>Two Obsidian blocks craft four rods for Mystical tool handles.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/mystical_essence.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Mystical Essence</h4>
+                        <code>mystical_essence</code>
+                        <p>Used to craft Runic Gems and brew Hunter’s Elixir. Eating it grants Regeneration II for three minutes.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/suspicious_substance.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Suspicious Substance</h4>
+                        <code>suspicious_substance</code>
+                        <p>Brew it into an Awkward Potion to make Berserker Fury.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/draugr_ash.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Draugr Ash</h4>
+                        <code>draugr_ash</code>
+                        <p>Dropped by Draugr and used to brew Frost Blood.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="wiki-section">
+            <h3>Clan banner patterns</h3>
+            <p>Look for pattern scrolls in clan village chests and use them at a Loom to add the clan emblem to your banner.</p>
+            <ul class="wiki-entries">
+                <li class="wiki-entry">
+                    <img src="resources/wolf_banner_pattern.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Wolf Banner Pattern</h4>
+                        <code>wolf_banner_pattern</code>
+                        <p>Loom scroll for the Wolf emblem. Banner pattern ID <code>valhalla-echoes:wolf</code>.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/raven_banner_pattern.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Raven Banner Pattern</h4>
+                        <code>raven_banner_pattern</code>
+                        <p>Loom scroll for the Raven emblem. Banner pattern ID <code>valhalla-echoes:raven</code>.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/bear_banner_pattern.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Bear Banner Pattern</h4>
+                        <code>bear_banner_pattern</code>
+                        <p>Loom scroll for the Bear emblem. Banner pattern ID <code>valhalla-echoes:bear</code>.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/serpent_banner_pattern.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Serpent Banner Pattern</h4>
+                        <code>serpent_banner_pattern</code>
+                        <p>Loom scroll for the Serpent emblem. Banner pattern ID <code>valhalla-echoes:serpent</code>.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="wiki-panel" id="food" aria-labelledby="wiki-tab-food">
+        <h2>Food &amp; Mead</h2>
+
+        <div class="wiki-section">
+            <h3>Nordic foods</h3>
+            <ul class="wiki-entries">
+                <li class="wiki-entry">
+                    <img src="resources/nordic_jerky.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Nordic Jerky</h4>
+                        <code>nordic_jerky</code>
+                        <p>Restores 5 hunger points and takes 0.8 seconds to eat.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/viking_flatbread.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Viking Flatbread</h4>
+                        <code>viking_flatbread</code>
+                        <p>Restores 6 hunger points.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/berry_glazed_salmon.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Berry-Glazed Salmon</h4>
+                        <code>berry_glazed_salmon</code>
+                        <p>Restores 8 hunger points and grants Regeneration I for 4 seconds.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/valhalla_stew.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Valhalla Stew</h4>
+                        <code>valhalla_stew</code>
+                        <p>Restores 12 hunger points, grants Northern Warmth for 2 minutes, and returns the bowl.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/honey_berry_tart.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Honey Berry Tart</h4>
+                        <code>honey_berry_tart</code>
+                        <p>Restores 7 hunger points and grants Speed I for 10 seconds.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <table class="wiki-table wiki-meads">
+            <caption>Mead varieties and bottle effects</caption>
+            <thead>
+                <tr><th scope="col">Mead</th><th scope="col">Effects</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Classic Mead <code>classic_mead</code></th><td>Resistance I for 30 seconds and Northern Warmth for 2 minutes.</td></tr>
+                <tr><th scope="row">Wolf Clan Mead <code>wolf_mead</code></th><td>Strength I and Speed I for 90 seconds.</td></tr>
+                <tr><th scope="row">Raven Clan Mead <code>raven_mead</code></th><td>Night Vision for 2 minutes and Slow Falling for 1 minute.</td></tr>
+                <tr><th scope="row">Bear Clan Mead <code>bear_mead</code></th><td>Resistance I and Absorption I for 90 seconds.</td></tr>
+                <tr><th scope="row">Serpent Clan Mead <code>serpent_mead</code></th><td>Clears Poison and grants Serpent Venom for 90 seconds. While active, it clears incoming Poison and poisons targets on melee hits for 4 seconds.</td></tr>
+            </tbody>
+        </table>
+        <p>All meads restore 4 hunger points. A bottle takes 2 seconds to drink. A tankard takes 1 second and grants the same effects for 75% of the bottle duration, rounded up to a whole second.</p>
+
+        <div class="wiki-feature wiki-section">
+            <img src="resources/wooden_tankard.png" alt="" class="wiki-sprite wiki-sprite-large" loading="lazy">
+            <div>
+                <h3>Wooden Tankard</h3>
+                <p>Craft <code>wooden_tankard</code> from planks and an Iron Nugget. Fill it from a Viking Barrel and get the empty tankard back when you drink the mead.</p>
+            </div>
+        </div>
+
+        <div class="wiki-feature wiki-section">
+            <img src="resources/viking_barrel_front.png" alt="" class="wiki-sprite wiki-sprite-large" loading="lazy">
+            <div>
+                <h3>Viking Barrel</h3>
+                <p>A <code>viking_barrel</code> stores up to 4 charges of one mead variety at a time.</p>
+                <ul>
+                    <li><strong>Add a full bottle.</strong> The barrel gains 2 charges and returns an empty bottle.</li>
+                    <li><strong>Use an empty bottle.</strong> Filling it costs 2 charges.</li>
+                    <li><strong>Use an empty tankard.</strong> Filling it costs 1 charge, so one bottle yields two tankards.</li>
+                </ul>
+                <p>Check the contents with an empty hand. The barrel keeps its mead and charges when broken.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="wiki-panel" id="potions" aria-labelledby="wiki-tab-potions">
+        <h2>Potions &amp; Effects</h2>
+        <p>Brew these potions at a vanilla Brewing Stand. Each supports drinkable, splash, and lingering forms.</p>
+
+        <table class="wiki-table wiki-potions">
+            <caption>Base brewing recipes</caption>
+            <thead>
+                <tr><th scope="col">Potion</th><th scope="col">Base potion + reagent</th><th scope="col">Effect and duration</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Berserker Fury <code>berserker_fury</code></th><td>Awkward + Suspicious Substance</td><td>Berserker Fury I · 1:30</td></tr>
+                <tr><th scope="row">Runic Ward <code>runic_ward</code></th><td>Awkward + Runic Gem</td><td>Runic Ward I · 2:00</td></tr>
+                <tr><th scope="row">Frost Blood <code>frost_blood</code></th><td>Awkward + Draugr Ash</td><td>Frost Skin I · 3:00</td></tr>
+                <tr><th scope="row">Hunter’s Elixir <code>hunters_elixir</code></th><td>Night Vision + Mystical Essence</td><td>Night Vision and Strength I · 3:00</td></tr>
+            </tbody>
+        </table>
+        <p>Redstone doubles the base duration. Glowstone upgrades Berserker Fury, Runic Ward, and Frost Blood to level II at half the base duration. Gunpowder converts a drinkable potion to splash, and Dragon’s Breath converts splash to lingering.</p>
+
+        <div class="wiki-feature wiki-section">
+            <img src="resources/draugr_ash.png" alt="" class="wiki-sprite wiki-sprite-large" loading="lazy">
+            <div>
+                <h3>Getting Draugr Ash</h3>
+                <p>A slain Draugr has a 50% base chance to drop 1–2 Ash. Each level of Looting adds 10 percentage points to the chance and up to one extra Ash per level.</p>
+            </div>
+        </div>
+
+        <div class="wiki-section">
+            <h3>Custom effects</h3>
+            <ul class="wiki-entries">
+                <li class="wiki-entry">
+                    <img src="resources/berserker_fury.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Berserker Fury</h4>
+                        <code>berserker_fury</code>
+                        <p>Increases attack damage by 30% per level and movement speed by 15%. Most incoming damage increases by 20%.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/runic_ward.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Runic Ward</h4>
+                        <code>runic_ward</code>
+                        <p>Grants 4 absorption points per level. A melee attacker is knocked back if their hit breaks the ward.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/frost_skin.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Frost Skin</h4>
+                        <code>frost_skin</code>
+                        <p>Prevents freezing and freezing damage. Melee attackers receive Slowness for 4 seconds at the same level as Frost Skin.</p>
+                    </div>
+                </li>
+                <li class="wiki-entry">
+                    <img src="resources/northern_warmth.png" alt="" class="wiki-sprite" width="40" height="40" loading="lazy">
+                    <div>
+                        <h4>Northern Warmth</h4>
+                        <code>northern_warmth</code>
+                        <p>Prevents freezing and reduces sprint exhaustion by 30% in taiga and mountain biomes. Obtained from Classic Mead and Valhalla Stew.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col footer-brand">
+            <img src="resources/logo_medium.png" alt="Valhalla Echoes" class="footer-logo">
+            <p>Valhalla Echoes Mod. Ported to Minecraft Java 26.3. Created and maintained by <strong>MataFlex29</strong>.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="wiki.html" aria-current="page">Wiki</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="download.html">Downloads</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Project &amp; Community</h4>
+            <ul class="social-links">
+                <li><a href="https://modrinth.com/mod/valhalla-echoes" target="_blank" rel="noopener noreferrer">Modrinth</a></li>
+                <li><a href="https://github.com/SebasMata/valhalla-echoes" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+                <li><a href="https://x.com/_smata21_" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                <li><a href="https://www.youtube.com/@flexymeerkat" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                <li><a href="https://twitch.tv/mataflex29" target="_blank" rel="noopener noreferrer">Twitch</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>LICENSE: MIT</span>
+        <span>MINECRAFT <span data-release-mc>26.3</span> // FABRIC</span>
+    </div>
+</footer>
+
+<script src="scripts/releases.js?v=2" defer></script>
+<script src="scripts/wiki.js" defer></script>
+</body>
+</html>
