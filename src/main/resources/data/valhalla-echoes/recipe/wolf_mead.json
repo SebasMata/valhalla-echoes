@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "valhalla-echoes:classic_mead",
+    "minecraft:cooked_mutton",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "valhalla-echoes:wolf_mead",
+    "count": 1
+  }
+}

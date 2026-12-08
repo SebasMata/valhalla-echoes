@@ -53,7 +53,7 @@
             <span class="metal-plate plate-gold">
                 <span class="plate-rivet"></span>
                 <span class="plate-key">BUILD</span>
-                <span class="plate-val" data-release-version>0.6.3-beta</span>
+                <span class="plate-val" data-release-version>0.7.1</span>
                 <span class="plate-rivet"></span>
             </span>
             <span class="metal-plate" data-project-downloads-plate hidden>
@@ -71,11 +71,11 @@
         <p class="subtitle">Awaken the legends of the North in a dark, mystical Norse adventure</p>
 
         <div class="button-group">
-            <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/EMAtMNzz/valhalla-echoes-v0.6.3-beta.jar" class="btn btn-crimson" data-release-download-link>
-                <span class="btn-label">Download <span data-release-version>0.6.3-beta</span></span>
-                <span class="btn-sub">.JAR &bull; MC <span data-release-mc>26.3</span> &bull; <span data-release-size>318 KB</span></span>
+            <a href="https://github.com/sebasmata/valhalla-echoes/releases/download/v0.7.1/valhalla-echoes-0.7.1.jar" class="btn btn-crimson" data-release-download-link>
+                <span class="btn-label">Download <span data-release-version>0.7.1</span></span>
+                <span class="btn-sub">.JAR &bull; MC <span data-release-mc>26.3</span></span>
             </a>
-            <a href="https://modrinth.com/mod/valhalla-echoes/version/EMAtMNzz" class="btn btn-forged" target="_blank" rel="noopener noreferrer" data-release-modrinth-link>
+            <a href="https://modrinth.com/mod/valhalla-echoes/versions" class="btn btn-forged" target="_blank" rel="noopener noreferrer" data-release-modrinth-link>
                 <span class="btn-label">Get it on Modrinth</span>
                 <span class="btn-sub">Released <span data-release-date>Dec 6, 2026</span> &nearr;</span>
             </a>
@@ -97,7 +97,7 @@
                 <div class="spec-ledger">
                     <div class="spec-item">
                         <span class="spec-k">LATEST RELEASE</span>
-                        <span class="spec-v" data-release-version>0.6.3-beta</span>
+                        <span class="spec-v" data-release-version>0.7.1</span>
                     </div>
                     <div class="spec-item">
                         <span class="spec-k">TARGET VERSION</span>
@@ -424,11 +424,12 @@
                     <div class="clan-offerings-block">
                         <span class="meta-k">CLAN-FAVORITE OFFERINGS</span>
                         <div class="offering-pills" id="clan-dossier-offerings">
+                            <span class="offering-pill">Wolf Clan Mead <code>+12</code></span>
                             <span class="offering-pill">Cooked Mutton <code>+6</code></span>
                             <span class="offering-pill">Cooked Beef <code>+6</code></span>
                             <span class="offering-pill">Bone <code>+3</code></span>
                         </div>
-                        <p class="offerings-note">All clans also accept general treasures: <code>Runic Gem (+15)</code>, <code>Mystical Ingot (+12)</code>, <code>Mystical Essence (+10)</code>, and <code>Gold Ingot / Emerald (+4)</code>.</p>
+                        <p class="offerings-note">All clans also accept general treasures &amp; provisions: <code>Runic Gem (+15)</code>, <code>Mystical Ingot (+12)</code>, <code>Mystical Essence (+10)</code>, <code>Valhalla Stew (+8)</code>, <code>Classic Mead (+7)</code>, and <code>Gold Ingot / Emerald (+4)</code>.</p>
                     </div>
                 </div>
             </div>
@@ -701,10 +702,10 @@
                     <div class="step-num">03</div>
                     <div class="step-body">
                         <div class="step-title">Download Valhalla Echoes</div>
-                        <p>Download the <a href="download.html" class="dep-badge dep-crimson">Valhalla Echoes (<span data-release-version>0.6.3-beta</span>)</a> release package.</p>
+                        <p>Download the <a href="download.html" class="dep-badge dep-crimson">Valhalla Echoes (<span data-release-version>0.7.1</span>)</a> release package.</p>
                         <div class="cmd-box">
-                            <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code>
-                            <button type="button" class="copy-btn" data-copy="valhalla-echoes-v0.6.3-beta.jar" data-release-copy-filename>COPY FILENAME</button>
+                            <code data-release-filename>valhalla-echoes-0.7.1.jar</code>
+                            <button type="button" class="copy-btn" data-copy="valhalla-echoes-0.7.1.jar" data-release-copy-filename>COPY FILENAME</button>
                         </div>
                     </div>
                 </div>
@@ -713,7 +714,7 @@
                     <div class="step-num">04</div>
                     <div class="step-body">
                         <div class="step-title">Deploy to Mods Folder &amp; Launch</div>
-                        <p>Move <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code> into <code>.minecraft/mods</code>, select the <strong>fabric-loader-<span data-release-mc>26.3</span></strong> profile in your launcher, and start the game.</p>
+                        <p>Move <code data-release-filename>valhalla-echoes-0.7.1.jar</code> into <code>.minecraft/mods</code>, select the <strong>fabric-loader-<span data-release-mc>26.3</span></strong> profile in your launcher, and start the game.</p>
                     </div>
                 </div>
             </div>
@@ -1110,6 +1111,7 @@
                 caption: 'WOLF CLAN — GREY & WHITE HERALDRY',
                 tag: 'ID: valhalla-echoes:wolf',
                 offerings: [
+                    { name: 'Wolf Clan Mead', rep: '+12' },
                     { name: 'Cooked Mutton', rep: '+6' },
                     { name: 'Cooked Beef', rep: '+6' },
                     { name: 'Bone', rep: '+3' }
@@ -1127,6 +1129,7 @@
                 caption: 'RAVEN CLAN — CYAN & WHITE HERALDRY',
                 tag: 'ID: valhalla-echoes:raven',
                 offerings: [
+                    { name: 'Raven Clan Mead', rep: '+12' },
                     { name: 'Ender Pearl', rep: '+8' },
                     { name: 'Amethyst Shard', rep: '+6' },
                     { name: 'Feather', rep: '+3' }
@@ -1144,6 +1147,7 @@
                 caption: 'BEAR CLAN — CRIMSON & WHITE HERALDRY',
                 tag: 'ID: valhalla-echoes:bear',
                 offerings: [
+                    { name: 'Bear Clan Mead', rep: '+12' },
                     { name: 'Honey Bottle', rep: '+6' },
                     { name: 'Cooked Salmon', rep: '+6' },
                     { name: 'Sweet Berries', rep: '+3' }
@@ -1161,6 +1165,7 @@
                 caption: 'SERPENT CLAN — EMERALD & WHITE HERALDRY',
                 tag: 'ID: valhalla-echoes:serpent',
                 offerings: [
+                    { name: 'Serpent Clan Mead', rep: '+12' },
                     { name: 'Nautilus Shell', rep: '+8' },
                     { name: 'Prismarine Shard', rep: '+6' },
                     { name: 'Emerald', rep: '+6' }

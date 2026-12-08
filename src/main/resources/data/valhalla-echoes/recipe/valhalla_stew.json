@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:cooked_mutton",
+    "minecraft:baked_potato",
+    "minecraft:carrot",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "valhalla-echoes:valhalla_stew",
+    "count": 1
+  }
+}

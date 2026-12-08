@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      }
+    },
+    "minecraft:honey_bottle",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "valhalla-echoes:classic_mead",
+    "count": 1
+  }
+}

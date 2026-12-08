@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "valhalla-echoes:viking_barrel_contents"
+            ],
+            "source": "block_entity"
+          },
+          "name": "valhalla-echoes:viking_barrel"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "valhalla-echoes:blocks/viking_barrel"
+}
