@@ -4,8 +4,9 @@
     const CONFIG = {
         modrinthSlug: 'valhalla-echoes',
         githubRepo: 'sebasmata/valhalla-echoes',
-        cacheKey: 'valhalla_echoes_releases_cache_v1',
+        cacheKey: 'valhalla_echoes_releases_cache_v2',
         cacheTtlMs: 15 * 60 * 1000, // 15 minutes
+        partialCacheTtlMs: 60 * 1000,
         fetchTimeoutMs: 8000,
         modrinthProjectUrl: 'https://api.modrinth.com/v2/project/valhalla-echoes',
         modrinthVersionsUrl: 'https://api.modrinth.com/v2/project/valhalla-echoes/version',
@@ -14,32 +15,6 @@
     };
 
     const EXCLUDED_JAR_PATTERN = /(?:-(?:sources|javadoc|dev|api))\.jar$/i;
-
-    const STATIC_FALLBACK_RELEASES = [
-        {
-            id: '0.7.1',
-            source: 'github',
-            version: '0.7.1',
-            name: 'Valhalla Echoes 0.7.1',
-            channel: 'RELEASE',
-            mcVersions: ['26.3'],
-            mcDisplay: '26.3',
-            loader: 'Fabric 0.20.1+',
-            java: 'Java 25+',
-            javaShort: '25+',
-            dateIso: '2026-12-06T00:00:00Z',
-            dateFormatted: 'Dec 6, 2026',
-            fileName: 'valhalla-echoes-0.7.1.jar',
-            fileSize: 0,
-            fileSizeFormatted: '',
-            downloadUrl: 'https://github.com/sebasmata/valhalla-echoes/releases/download/v0.7.1/valhalla-echoes-0.7.1.jar',
-            modrinthUrl: 'https://modrinth.com/mod/valhalla-echoes/versions',
-            pageUrl: 'https://github.com/sebasmata/valhalla-echoes/releases/tag/v0.7.1',
-            downloads: 0,
-            notes: 'Systems & Items update adding 5 custom status effects, Draugr Ash, 4 Nordic brewable potions, 5 Nordic foods, 5 meads in bottles and stackable Wooden Tankards, the Viking Barrel block, clan mead offerings, and full 11-language localization.',
-            summary: 'Systems & Items update adding Nordic foods, 4 brewable potions, 5 custom effects, 5 clan meads, Wooden Tankards, and the Viking Barrel.'
-        }
-    ];
 
     function getQueryFlags() {
         try {
@@ -260,8 +235,7 @@
             f.filename.toLowerCase().endsWith('.jar') &&
             !EXCLUDED_JAR_PATTERN.test(f.filename)
         );
-        const candidates = jarFiles.length > 0 ? jarFiles : files;
-        return candidates.find(f => f.primary) || candidates[0] || null;
+        return jarFiles.find(f => f.primary) || jarFiles[0] || null;
     }
 
     function pickPrimaryGitHubAsset(assets) {
@@ -368,7 +342,8 @@
             if (!raw) return null;
             const parsed = JSON.parse(raw);
             if (!parsed || !Array.isArray(parsed.releases) || parsed.releases.length === 0) return null;
-            if (Date.now() - Number(parsed.cachedAt) > CONFIG.cacheTtlMs) return null;
+            const ttl = parsed.partial ? CONFIG.partialCacheTtlMs : CONFIG.cacheTtlMs;
+            if (Date.now() - Number(parsed.cachedAt) > ttl) return null;
             return parsed;
         } catch (_) {
             return null;
@@ -451,21 +426,29 @@
             if (cached) return cached;
         }
 
-        try {
-            const modrinthData = await loadFromModrinth();
-            writeCache(modrinthData);
-            return modrinthData;
-        } catch (_) {
-            // Fall through to GitHub Releases API
-        }
+        const [modrinthResult, githubResult] = await Promise.allSettled([
+            loadFromModrinth(),
+            loadFromGitHub()
+        ]);
+        const modrinth = modrinthResult.value;
+        const github = githubResult.value;
+        if (!modrinth && !github) return null;
 
-        try {
-            const githubData = await loadFromGitHub();
-            writeCache(githubData);
-            return githubData;
-        } catch (_) {
-            return null;
-        }
+        // Prefer Modrinth's metadata for releases mirrored on both platforms.
+        const mirroredVersions = new Set(modrinth?.releases.map(release => release.version));
+        const releases = [
+            ...(modrinth?.releases || []),
+            ...(github?.releases.filter(release => !mirroredVersions.has(release.version)) || [])
+        ].sort((a, b) => (Date.parse(b.dateIso) || 0) - (Date.parse(a.dateIso) || 0));
+
+        const bundle = {
+            source: releases[0].source,
+            project: modrinth?.project || null,
+            releases,
+            partial: !modrinth || !github
+        };
+        writeCache(bundle);
+        return bundle;
     }
 
     function applyGlobalBindings(bundle) {
@@ -501,15 +484,20 @@
         });
 
         document.querySelectorAll('[data-release-size]').forEach(el => {
-            if (latest.fileSizeFormatted) el.textContent = latest.fileSizeFormatted;
+            el.hidden = !latest.fileSizeFormatted;
+            el.textContent = latest.fileSizeFormatted ? ' • ' + latest.fileSizeFormatted : '';
         });
 
         document.querySelectorAll('[data-release-download-link]').forEach(el => {
             el.setAttribute('href', latest.downloadUrl);
         });
 
-        document.querySelectorAll('[data-release-modrinth-link]').forEach(el => {
-            el.setAttribute('href', latest.source === 'modrinth' ? latest.modrinthUrl : latest.pageUrl);
+        document.querySelectorAll('[data-release-page-link]').forEach(el => {
+            el.setAttribute('href', latest.pageUrl);
+        });
+
+        document.querySelectorAll('[data-release-page-label]').forEach(el => {
+            el.textContent = latest.source === 'modrinth' ? 'Get it on Modrinth' : 'Get it on GitHub';
         });
 
         document.querySelectorAll('[data-release-source]').forEach(el => {
@@ -528,7 +516,7 @@
     }
 
     function readStaticOptionsFromSelect(selectEl) {
-        const domReleases = Array.from(selectEl.options).map((opt, idx) => {
+        return Array.from(selectEl.options).map((opt, idx) => {
             const version = stripLeadingV(opt.value);
             const mc = opt.getAttribute('data-mc') || '26.3';
             const loader = opt.getAttribute('data-loader') || 'Fabric 0.20.1+';
@@ -566,19 +554,21 @@
                 isLatest: idx === 0
             };
         });
-
-        const existingVersions = new Set(domReleases.map(r => r.version));
-        const missingFallbacks = STATIC_FALLBACK_RELEASES.filter(r => !existingVersions.has(r.version));
-        return [...missingFallbacks, ...domReleases];
     }
 
     function bindDownloadPage(bundle) {
         const selectEl = document.querySelector('[data-release-select]');
         if (!selectEl) return;
 
-        let releases = bundle ? bundle.releases : readStaticOptionsFromSelect(selectEl);
+        const releases = bundle ? bundle.releases : readStaticOptionsFromSelect(selectEl);
 
         if (bundle && bundle.releases.length > 0) {
+            // Keep an older build the user selected while the APIs were loading.
+            const selected = selectEl.selectedIndex > 0 ? selectEl.selectedOptions[0] : null;
+            const previousIndex = selected
+                ? releases.findIndex(release => release.id === selected.dataset.id || release.version === selected.value)
+                : -1;
+
             selectEl.innerHTML = '';
             bundle.releases.forEach((rel, idx) => {
                 const option = document.createElement('option');
@@ -588,6 +578,7 @@
                     : `${rel.version} — Minecraft ${rel.mcDisplay}`;
                 selectEl.appendChild(option);
             });
+            if (previousIndex >= 0) selectEl.selectedIndex = previousIndex;
             renderReleaseMatrix(bundle.releases);
         }
 

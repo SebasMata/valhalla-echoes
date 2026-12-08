@@ -8,28 +8,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/download.css?v=20261206">
+    <link rel="stylesheet" href="styles/common.css?v=20261208">
+    <link rel="stylesheet" href="styles/download.css?v=20261208-3">
 </head>
 <body>
 
-<!-- FIXED TOP NAVIGATION -->
-<nav class="top-nav">
+<!-- MAIN NAVIGATION -->
+<nav class="top-nav" aria-label="Main navigation">
     <div class="nav-inner">
         <a href="index.html" class="nav-brand">
             <img src="resources/logo_medium.png" alt="Valhalla Echoes" class="nav-logo">
         </a>
         <div class="nav-links">
-            <a href="index.html#about" class="nav-link">About</a>
-            <a href="index.html#features" class="nav-link">Features</a>
-            <a href="index.html#clans" class="nav-link">Clans</a>
-            <a href="index.html#artifacts" class="nav-link">Artifacts</a>
-            <a href="index.html#roadmap" class="nav-link">Roadmap</a>
-            <a href="index.html#installation" class="nav-link">Installation</a>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="wiki.html" class="nav-link">Wiki</a>
+            <a href="roadmap.html" class="nav-link">Roadmap</a>
+            <a href="download.html" class="nav-link" aria-current="page">Downloads</a>
         </div>
-        <div class="nav-actions">
-            <a href="index.html" class="nav-btn nav-btn-iron">&larr; Home</a>
-            <a href="https://modrinth.com/mod/valhalla-echoes" class="nav-btn nav-btn-modrinth" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
-        </div>
+        <a href="https://modrinth.com/mod/valhalla-echoes" class="nav-btn nav-btn-modrinth" target="_blank" rel="noopener noreferrer">Modrinth &nearr;</a>
     </div>
 </nav>
 
@@ -47,7 +43,7 @@
             <span class="metal-plate plate-gold">
                 <span class="plate-rivet"></span>
                 <span class="plate-key">LATEST</span>
-                <span class="plate-val"><span data-release-version>0.7.1</span> (MC <span data-release-mc>26.3</span>)</span>
+                <span class="plate-val"><span data-release-version>0.6.3-beta</span> (MC <span data-release-mc>26.3</span>)</span>
                 <span class="plate-rivet"></span>
             </span>
             <span class="metal-plate" data-project-downloads-plate hidden>
@@ -69,7 +65,7 @@
 <main class="main-wrapper">
 
     <!-- DOWNLOAD CONSOLE -->
-    <section class="console-section">
+    <section id="release-selector" class="console-section">
         <div class="section-heading">
             <div class="eyebrow">ARTIFACT RETRIEVAL // DIRECT .JAR</div>
             <h1>Download The Mod</h1>
@@ -87,7 +83,7 @@
                     <img src="resources/axe_icon.png" alt="Mystical Axe" class="pixel-icon-sm">
                     <span>PACKAGE SELECTOR // VALHALLA-ECHOES</span>
                 </div>
-                <span class="topbar-tag" id="meta-channel" data-selected-channel>CHANNEL: RELEASE</span>
+                <span class="topbar-tag" id="meta-channel" data-selected-channel>CHANNEL: BETA</span>
             </div>
 
             <div class="console-body">
@@ -96,8 +92,7 @@
                         <label for="mod-version" class="field-label">SELECT MOD VERSION</label>
                         <div class="select-box">
                             <select class="version-select" id="mod-version" data-release-select>
-                                <option value="0.7.1" data-id="0.7.1" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="RELEASE" data-date="Dec 6, 2026" data-size="" data-filename="valhalla-echoes-0.7.1.jar" data-download-url="https://github.com/sebasmata/valhalla-echoes/releases/download/v0.7.1/valhalla-echoes-0.7.1.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/versions" data-notes="Systems &amp; Items update adding 5 custom status effects, Draugr Ash, 4 Nordic brewable potions, 5 Nordic foods, 5 meads in bottles and stackable Wooden Tankards, the Viking Barrel block, clan mead offerings, and full 11-language localization.">0.7.1 &mdash; Minecraft 26.3 (Latest)</option>
-                                <option value="0.6.3-beta" data-id="EMAtMNzz" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Dec 6, 2026" data-size="318 KB" data-filename="valhalla-echoes-v0.6.3-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/EMAtMNzz/valhalla-echoes-v0.6.3-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/EMAtMNzz" data-notes="Maintenance update focused on stability, combat and village balancing, full enchantment support, 64 clan banner color translations across 11 languages, and zero-warning builds.">0.6.3-beta &mdash; Minecraft 26.3</option>
+                                <option value="0.6.3-beta" data-id="EMAtMNzz" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Dec 6, 2026" data-size="318 KB" data-filename="valhalla-echoes-v0.6.3-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/EMAtMNzz/valhalla-echoes-v0.6.3-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/EMAtMNzz" data-notes="Maintenance update focused on stability, combat and village balancing, full enchantment support, 64 clan banner color translations across 11 languages, and zero-warning builds.">0.6.3-beta &mdash; Minecraft 26.3 (Latest)</option>
                                 <option value="0.6.2-beta" data-id="3nQAQxgO" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Nov 23, 2026" data-size="307 KB" data-filename="valhalla-echoes-v0.6.2-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/3nQAQxgO/valhalla-echoes-v0.6.2-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/3nQAQxgO" data-notes="Viking Clan reputation &amp; affiliation system, clan offerings, 3D clan Targe Shields, and /clan management commands.">0.6.2-beta &mdash; Minecraft 26.3</option>
                                 <option value="0.6.1-beta" data-id="rMd5GOur" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Nov 16, 2026" data-size="251 KB" data-filename="valhalla-echoes-v0.6.1-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/rMd5GOur/valhalla-echoes-v0.6.1-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/rMd5GOur" data-notes="Clan Banners &amp; Heraldry update adding Wolf, Raven, Bear, and Serpent regional banners and Loom patterns.">0.6.1-beta &mdash; Minecraft 26.3</option>
                                 <option value="0.5.1-beta" data-id="9ZujofGx" data-mc="26.3" data-loader="Fabric 0.20.1+" data-java="Java 25+" data-channel="BETA" data-date="Nov 14, 2026" data-size="222 KB" data-filename="valhalla-echoes-v0.5.1-beta.jar" data-download-url="https://cdn.modrinth.com/data/GU30MSXk/versions/9ZujofGx/valhalla-echoes-v0.5.1-beta.jar" data-modrinth-url="https://modrinth.com/mod/valhalla-echoes/version/9ZujofGx" data-notes="Added full localization support for 8 new languages (11 languages total).">0.5.1-beta &mdash; Minecraft 26.3</option>
@@ -113,11 +108,11 @@
                     </div>
 
                     <div class="action-group">
-                        <a href="https://github.com/sebasmata/valhalla-echoes/releases/download/v0.7.1/valhalla-echoes-0.7.1.jar" class="btn btn-crimson" id="download-btn" data-selected-download-link>
-                            <span class="btn-label">Download <span id="download-btn-label" data-selected-version>0.7.1</span></span>
-                            <span class="btn-sub" data-selected-download-sub>Direct .JAR &bull; GitHub Releases</span>
+                        <a href="https://cdn.modrinth.com/data/GU30MSXk/versions/EMAtMNzz/valhalla-echoes-v0.6.3-beta.jar" class="btn btn-crimson" id="download-btn" data-selected-download-link>
+                            <span class="btn-label">Download <span id="download-btn-label" data-selected-version>0.6.3-beta</span></span>
+                            <span class="btn-sub" data-selected-download-sub>Direct .JAR &bull; 318 KB &bull; Modrinth CDN</span>
                         </a>
-                        <a href="https://modrinth.com/mod/valhalla-echoes/versions" class="btn btn-forged" id="modrinth-version-btn" target="_blank" rel="noopener noreferrer" data-selected-modrinth-link>
+                        <a href="https://modrinth.com/mod/valhalla-echoes/version/EMAtMNzz" class="btn btn-forged" id="modrinth-version-btn" target="_blank" rel="noopener noreferrer" data-selected-modrinth-link>
                             <span class="btn-label" data-selected-modrinth-label>View on Modrinth</span>
                             <span class="btn-sub" data-selected-modrinth-sub>Version Page &amp; Changelog &nearr;</span>
                         </a>
@@ -136,14 +131,79 @@
                     </div>
                     <div class="spec-cell">
                         <span class="spec-k">PUBLISHED &amp; SIZE</span>
-                        <span class="spec-v" id="meta-published" data-selected-published>Dec 6, 2026</span>
+                        <span class="spec-v" id="meta-published" data-selected-published>Dec 6, 2026 &bull; 318 KB</span>
                     </div>
                     <div class="spec-cell">
                         <span class="spec-k">PACKAGE FILE</span>
-                        <span class="spec-v mono-file" id="meta-file" data-selected-filename>valhalla-echoes-0.7.1.jar</span>
+                        <span class="spec-v mono-file" id="meta-file" data-selected-filename>valhalla-echoes-v0.6.3-beta.jar</span>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- RUNIC HORIZONTAL DIVIDER -->
+    <div class="runic-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-glyph">&#5792; &bull; &#5817; &bull; &#5846;</span>
+        <span class="divider-line"></span>
+    </div>
+
+    <!-- TERMINAL / LAUNCHER INSTALLATION GUIDE -->
+    <section id="installation" class="install-section" aria-labelledby="install-title">
+        <div class="section-heading">
+            <h2 id="install-title">Installation Guide</h2>
+            <p>Install the latest Valhalla Echoes release for Minecraft Java Edition <strong data-release-mc>26.3</strong> in four steps.</p>
+        </div>
+
+        <div class="launcher-panel">
+            <div class="launcher-topbar">
+                <span class="topbar-title">FABRIC DEPLOYMENT // MINECRAFT <span data-release-mc>26.3</span> (<span data-release-java>JAVA 25+</span>)</span>
+            </div>
+
+            <ol class="launcher-steps" role="list">
+                <li class="step-row">
+                    <div class="step-num" aria-hidden="true">01</div>
+                    <div class="step-body">
+                        <h3 class="step-title">Install Fabric Loader</h3>
+                        <p>Download and run the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric Installer</a> (<strong data-release-loader>Fabric 0.20.1+</strong>) for <strong>Minecraft <span data-release-mc>26.3</span></strong> (requires <strong data-release-java>Java 25+</strong>).</p>
+                    </div>
+                </li>
+
+                <li class="step-row">
+                    <div class="step-num" aria-hidden="true">02</div>
+                    <div class="step-body">
+                        <h3 class="step-title">Add Required Dependency</h3>
+                        <p>Download <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer" class="dep-badge">Fabric API (&gt;=0.166.2+26.3)</a> and place it inside your mods directory:</p>
+                        <div class="cmd-box">
+                            <code>.minecraft/mods</code>
+                            <button type="button" class="copy-btn" data-copy=".minecraft/mods">COPY PATH</button>
+                        </div>
+                        <p class="copy-feedback" role="status"></p>
+                    </div>
+                </li>
+
+                <li class="step-row">
+                    <div class="step-num" aria-hidden="true">03</div>
+                    <div class="step-body">
+                        <h3 class="step-title">Download Valhalla Echoes</h3>
+                        <p>Select <a href="#release-selector" class="dep-badge dep-crimson">Valhalla Echoes <span data-release-version>0.6.3-beta</span></a> above and download the <code>.jar</code>.</p>
+                        <div class="cmd-box">
+                            <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code>
+                            <button type="button" class="copy-btn" data-copy="valhalla-echoes-v0.6.3-beta.jar" data-release-copy-filename>COPY FILENAME</button>
+                        </div>
+                        <p class="copy-feedback" role="status"></p>
+                    </div>
+                </li>
+
+                <li class="step-row">
+                    <div class="step-num" aria-hidden="true">04</div>
+                    <div class="step-body">
+                        <h3 class="step-title">Deploy to Mods Folder &amp; Launch</h3>
+                        <p>Move <code data-release-filename>valhalla-echoes-v0.6.3-beta.jar</code> into <code>.minecraft/mods</code>, select the <strong>fabric-loader-<span data-release-mc>26.3</span></strong> profile in your launcher, and start the game.</p>
+                    </div>
+                </li>
+            </ol>
         </div>
     </section>
 
@@ -181,9 +241,9 @@
 
             <div class="req-panel">
                 <div class="eyebrow">SELECTED BUILD CHANGELOG</div>
-                <h3 data-selected-notes-title>Release Notes &mdash; 0.7.1</h3>
+                <h3 data-selected-notes-title>Release Notes &mdash; 0.6.3-beta</h3>
                 <div class="release-notes-body" data-selected-notes-body>
-                    <p>Systems &amp; Items update adding 5 custom status effects, Draugr Ash, 4 Nordic brewable potions, 5 Nordic foods, 5 meads in bottles and stackable Wooden Tankards, the Viking Barrel block, clan mead offerings, and full 11-language localization.</p>
+                    <p>Maintenance update focused on stability, combat and village balancing, full enchantment support, 64 clan banner color translations across 11 languages, and zero-warning builds.</p>
                 </div>
             </div>
         </div>
@@ -206,28 +266,8 @@
                         <tr class="row-active">
                             <td>
                                 <div class="matrix-ver-line">
-                                    <code>0.7.1</code>
-                                    <span class="status-tag tag-latest">LATEST</span>
-                                </div>
-                                <div class="matrix-note">Systems &amp; Items update adding Nordic foods, 4 brewable potions, 5 custom effects, 5 clan meads, Wooden Tankards, and the Viking Barrel.</div>
-                            </td>
-                            <td>
-                                <code>26.3</code>
-                                <div class="matrix-sub">Java 25+</div>
-                            </td>
-                            <td><span class="matrix-date">Dec 6, 2026</span></td>
-                            <td>
-                                <div class="matrix-actions">
-                                    <a href="https://github.com/sebasmata/valhalla-echoes/releases/download/v0.7.1/valhalla-echoes-0.7.1.jar" class="matrix-link matrix-link-primary">Download .JAR</a>
-                                    <a href="https://github.com/sebasmata/valhalla-echoes/releases/tag/v0.7.1" class="matrix-link" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="matrix-ver-line">
                                     <code>0.6.3-beta</code>
-                                    <span class="status-tag">BETA</span>
+                                    <span class="status-tag tag-latest">LATEST</span>
                                 </div>
                                 <div class="matrix-note">Maintenance update focused on stability, combat and village balancing, full enchantment support, and 11-language banner translations.</div>
                             </td>
@@ -463,10 +503,9 @@
             <h4>Navigation</h4>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="download.html">Download Releases</a></li>
-                <li><a href="index.html#features">Key Features</a></li>
-                <li><a href="index.html#clans">Viking Clans</a></li>
-                <li><a href="index.html#installation">Installation Guide</a></li>
+                <li><a href="wiki.html">Wiki</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="download.html" aria-current="page">Downloads</a></li>
             </ul>
         </div>
 
@@ -487,6 +526,7 @@
     </div>
 </footer>
 
-<script src="scripts/releases.js" defer></script>
+<script src="scripts/releases.js?v=2" defer></script>
+<script src="scripts/installation.js" defer></script>
 </body>
 </html>
